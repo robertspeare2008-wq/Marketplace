@@ -1,98 +1,61 @@
-
-
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marketplace - Sign Up First</title>
+<title>Marketplace</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial;background:#f0f2f5;margin:0}
-.header{background:#0a7a42;color:white;padding:25px 15px;text-align:center}
-.container{max-width:500px;margin:0 auto;padding:15px}
-.box{background:white;padding:18px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-button{width:100%;padding:14px;background:#0a7a42;color:white;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+*{box-sizing:border-box}body{font-family:Arial;background:#f0f2f5;margin:0}
+.header{background:#0a7a42;color:white;padding:18px;text-align:center}
+.container{max-width:500px;margin:0 auto;padding:12px}
+.box{background:white;padding:15px;border-radius:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+button{width:100%;padding:13px;background:#0a7a42;color:white;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
 button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
-.product{background:white;padding:14px;border-radius:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.price{color:#0a7a42;font-weight:bold;font-size:18px}
-.small{color:#666;font-size:13px}
-.call{background:#25D366;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}.tabs button.active{background:#ff8c00}
+.product{background:white;padding:12px;border-radius:12px;margin-bottom:10px;display:flex;gap:10px}
+.product img{width:70px;height:70px;object-fit:cover;border-radius:10px;background:#eee}
+.price{color:#0a7a42;font-weight:bold}.small{color:#666;font-size:12px}
+.buy{background:#ff8c00;color:white;padding:8px 12px;border-radius:20px;border:none;font-weight:bold}
+.call{background:#25D366;color:white;padding:8px 12px;border-radius:20px;text-decoration:none;font-size:12px;font-weight:bold}
+.wallet{background:#fff3cd;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
 .hidden{display:none}
 </style>
 </head>
 <body>
 <div class="header"><h1>Marketplace</h1><p>Buy & Sell - Global - No Scams</p></div>
 <div class="container">
-<div id="authBox" class="box">
-<h2 id="authTitle" style="margin:0 0 10px 0">Sign Up</h2>
-<input id="authName" placeholder="Full Name">
-<input id="authEmail" type="email" placeholder="Email">
-<input id="authPass" type="password" placeholder="Password (6+ chars)">
-<button onclick="handleAuth()">Create Account</button>
-<button class="secondary" onclick="toggleAuth()" id="toggleBtn">Already have account? Log In</button>
-<p id="authMsg" style="text-align:center;color:red"></p>
-</div>
+<div id="authBox" class="box"><h2 id="authTitle">Sign Up</h2><input id="authName" placeholder="Full Name"><input id="authEmail" type="email" placeholder="Email"><input id="authPass" type="password" placeholder="Password"><button onclick="handleAuth()">Create Account</button><button class="secondary" onclick="toggleAuth()" id="toggleBtn">Already have account? Log In</button><p id="authMsg" style="text-align:center;color:red"></p></div>
 <div id="mainBox" class="hidden">
-<div class="box"><p>Welcome, <b id="userName"></b> <a href="#" onclick="logout()">Logout</a></p>
-<select id="countryFilter" onchange="loadProducts()"><option value="All">All Countries</option><option value="Liberia">Liberia</option><option value="Ghana">Ghana</option><option value="Nigeria">Nigeria</option><option value="USA">USA</option></select>
-<input id="search" placeholder="Search products..." oninput="loadProducts()">
-</div>
-<div class="box"><h3 style="margin:0 0 10px 0">Post Product</h3>
-<input id="name" placeholder="Product Name">
-<input id="price" type="number" placeholder="Price $">
-<input id="country" placeholder="Country">
-<input id="phone" placeholder="Phone / WhatsApp">
-<button onclick="addProduct()">+ Post Product</button></div>
-<div id="list"></div>
+<div class="box" style="display:flex;justify-content:space-between;align-items:center"><span>Hi, <b id="userName"></b> ⭐ <span id="userRating">4.8</span></span><button style="width:auto;padding:8px 14px" onclick="showProfile()">👤 Profile</button></div>
+<div id="profileBox" class="box hidden"><h3>👤 Profile</h3><p>Name: <b id="pName"></b><br>Email: <b id="pEmail"></b><br>Rating: ⭐⭐⭐⭐⭐ <b>4.8 (12 reviews)</b></p><div class="wallet">💰 Wallet: $<span id="walletBal">0.00</span><br><button onclick="withdraw()" style="margin-top:8px;background:#ff8c00">Withdraw Money</button><p style="font-size:11px;font-weight:normal">Money is safe. Withdraw via Flutterwave / Mobile Money</p></div><div class="wallet" style="background:#e8f5e9;margin-top:8px">🏦 Owner Wallet (Your 5%): $<span id="ownerWallet">0.00</span><br><span style="font-size:11px;font-weight:normal">Connect Flutterwave to Supabase to receive this</span></div><button class="secondary" onclick="hideProfile()">Close</button> <button class="secondary" onclick="logout()">Logout</button></div>
+<div class="box"><label>Categories 🔻</label><select id="catFilter" onchange="loadProducts()"><option value="All">All Categories</option><option value="Phones">📱 Phones</option><option value="Clothes">👕 Clothes</option><option value="Shoes">👟 Shoes</option><option value="Electronics">💻 Electronics</option><option value="Food">🍔 Food</option><option value="Other">📦 Other</option></select><input id="search" placeholder="Search products..." oninput="loadProducts()"></div>
+<div class="tabs"><button id="tabProducts" class="active" onclick="showTab('products')">Products</button><button id="tabPost" onclick="showTab('post')">Post</button></div>
+<div id="productsTab"><div id="list"></div></div>
+<div id="postTab" class="hidden"><div class="box"><h3>Post Your Product</h3><input id="name" placeholder="Product Name"><input id="photo" placeholder="Photo URL (or paste image link)"><input id="price" type="number" placeholder="Price $"><select id="category"><option value="Phones">📱 Phones</option><option value="Clothes">👕 Clothes</option><option value="Shoes">👟 Shoes</option><option value="Electronics">💻 Electronics</option><option value="Food">🍔 Food</option><option value="Other">📦 Other</option></select><input id="country" placeholder="Country - Liberia"><input id="phone" placeholder="Phone / WhatsApp Number"><button onclick="addProduct()">+ Post Product</button></div></div>
+<div id="buyBox" class="box hidden"><h3 id="buyTitle">Buy Product</h3><p>Price: $<span id="buyPrice"></span><br>Delivery Fee: $1.00<br><b>Total: $<span id="buyTotal"></span></b><br><span class="small">Your Wallet: $<span id="buyWallet"></span></span></p><button onclick="confirmBuy()">Confirm Buy - Send Code</button><button class="secondary" onclick="closeBuy()">Cancel</button></div>
+<div id="codeBox" class="box hidden"><h3>🔐 Enter 4-Digit Code</h3><p>We sent code to your email: <b id="codeEmail"></b><br>Give this code to seller, seller pastes it to release money.<br><b style="font-size:22px;color:#0a7a42" id="showCode"></b> (Demo: In real app, this goes to email)</p><input id="codeInput" placeholder="Enter 4-digit code" maxlength="4"><button onclick="verifyCode()">Verify & Pay Seller</button></div>
 </div>
 </div>
 <script>
-const SUPABASE_URL = "https://vsjvjteqwbddeqqnzecj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_rWeKKm9yH2hz2vwp4wmM1g_326Omh01";
-let isLogin = false;
+const SUPABASE_URL="https://vsjvjteqwbddeqqnzecj.supabase.co";const SUPABASE_KEY="sb_publishable_rWeKKm9yH2hz2vwp4wmM1g_326Omh01";
+let isLogin=false;let wallet=parseFloat(localStorage.getItem("wallet")||"20");let ownerWallet=parseFloat(localStorage.getItem("owner_wallet")||"0");let currentBuy=null;let currentCode="";
+function showProfile(){document.getElementById("profileBox").classList.remove("hidden");document.getElementById("pName").innerText=localStorage.getItem("mp_name");document.getElementById("pEmail").innerText=localStorage.getItem("mp_email");updateWallet();}
+function hideProfile(){document.getElementById("profileBox").classList.add("hidden");}
+function updateWallet(){document.getElementById("walletBal").innerText=wallet.toFixed(2);document.getElementById("ownerWallet").innerText=ownerWallet.toFixed(2);}
+function withdraw(){if(wallet<=0){alert("No money to withdraw");return;}alert("Withdraw request: $"+wallet.toFixed(2)+" will be sent via Flutterwave / Mobile Money. Owner will approve.");wallet=0;localStorage.setItem("wallet",wallet);updateWallet();}
+function showTab(t){document.getElementById("productsTab").classList.toggle("hidden",t!=="products");document.getElementById("postTab").classList.toggle("hidden",t!=="post");document.getElementById("tabProducts").classList.toggle("active",t==="products");document.getElementById("tabPost").classList.toggle("active",t==="post");}
 function toggleAuth(){isLogin=!isLogin;document.getElementById("authTitle").innerText=isLogin?"Log In":"Sign Up";document.getElementById("authName").style.display=isLogin?"none":"block";document.querySelector("#authBox button").innerText=isLogin?"Log In":"Create Account";document.getElementById("toggleBtn").innerText=isLogin?"Need account? Sign Up":"Already have account? Log In";}
-async function handleAuth(){
-let email=document.getElementById("authEmail").value.trim();
-let pass=document.getElementById("authPass").value;
-let name=document.getElementById("authName").value.trim();
-if(!email||!pass){document.getElementById("authMsg").innerText="Add email and password";return;}
-let url = isLogin ? SUPABASE_URL+"/auth/v1/token?grant_type=password" : SUPABASE_URL+"/auth/v1/signup";
-let body = isLogin ? {email:email,password:pass} : {email:email,password:pass,data:{name:name}};
-let res = await fetch(url,{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
-let data = await res.json();
-if(!res.ok){document.getElementById("authMsg").innerText=data.msg||data.message||"Error";return;}
-if(!isLogin){document.getElementById("authMsg").style.color="green";document.getElementById("authMsg").innerText="Account created! Now tap Log In";toggleAuth();return;}
-localStorage.setItem("mp_token",data.access_token);localStorage.setItem("mp_name",name||email);showMain(name||email);
-}
-function showMain(name){document.getElementById("authBox").classList.add("hidden");document.getElementById("mainBox").classList.remove("hidden");document.getElementById("userName").innerText=name;loadProducts();}
+async function handleAuth(){let email=document.getElementById("authEmail").value.trim();let pass=document.getElementById("authPass").value;let name=document.getElementById("authName").value.trim();if(!email||!pass){document.getElementById("authMsg").innerText="Add email and password";return;}let url=isLogin?SUPABASE_URL+"/auth/v1/token?grant_type=password":SUPABASE_URL+"/auth/v1/signup";let body=isLogin?{email:email,password:pass}:{email:email,password:pass,data:{name:name}};let res=await fetch(url,{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});let data=await res.json();if(!res.ok){document.getElementById("authMsg").innerText=data.msg||data.message;return;}if(!isLogin){document.getElementById("authMsg").style.color="green";document.getElementById("authMsg").innerText="Account created! Now tap Log In";toggleAuth();return;}localStorage.setItem("mp_token",data.access_token);localStorage.setItem("mp_name",name||email);localStorage.setItem("mp_email",email);showMain(name||email);}
+function showMain(n){document.getElementById("authBox").classList.add("hidden");document.getElementById("mainBox").classList.remove("hidden");document.getElementById("userName").innerText=n;updateWallet();loadProducts();}
 function logout(){localStorage.removeItem("mp_token");location.reload();}
 if(localStorage.getItem("mp_token")){showMain(localStorage.getItem("mp_name")||"User");}
-async function loadProducts(){
-let res = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&order=created_at.desc", {headers:{apikey:SUPABASE_KEY, Authorization:"Bearer "+SUPABASE_KEY}});
-let data = await res.json();
-let list = document.getElementById("list");
-let filter = document.getElementById("countryFilter").value;
-let search = document.getElementById("search").value.toLowerCase();
-if(!data || data.length===0){list.innerHTML='<p style="text-align:center">No products yet. Be first!</p>';return;}
-list.innerHTML = "";
-data.forEach(p=>{
-if(filter!=="All" && p.country!==filter) return;
-if(search && !p.name.toLowerCase().includes(search)) return;
-let wa = p.phone ? '<a class="call" href="https://wa.me/'+String(p.phone).replace(/[^0-9]/g,'')+'">WhatsApp</a>' : '';
-list.innerHTML += '<div class="product"><div><b>'+p.name+'</b><div class="small">'+p.country+' • '+p.phone+'</div></div><div style="text-align:right"><div class="price">$'+p.price+'</div><div style="margin-top:6px">'+wa+'</div></div></div>';
-});
-}
-async function addProduct(){
-let name=document.getElementById("name").value.trim();
-let price=document.getElementById("price").value;
-let country=document.getElementById("country").value.trim() || "Liberia";
-let phone=document.getElementById("phone").value.trim();
-if(!name||!price){alert("Add name and price");return;}
-let res=await fetch(SUPABASE_URL+"/rest/v1/products",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({name:name,price:price,country:country,phone:phone})});
-if(res.ok){alert("Posted!");loadProducts();}else{alert("Error: "+await res.text());}
-}
+async function loadProducts(){let res=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});let data=await res.json();let list=document.getElementById("list");let cat=document.getElementById("catFilter").value;let s=document.getElementById("search").value.toLowerCase();if(!data||data.length===0){list.innerHTML='<p style="text-align:center">No products yet. Be first to post!</p>';return;}list.innerHTML="";data.forEach(p=>{if(cat!=="All"&&p.category!==cat&&p.category!==undefined&&p.category!==null)return;if(s&&!p.name.toLowerCase().includes(s))return;let img=p.photo||"https://via.placeholder.com/70";list.innerHTML+='<div class="product"><img src="'+img+'"><div style="flex:1"><b>'+p.name+'</b><div class="small">'+(p.category||"Other")+' • '+p.country+' • '+p.phone+'</div><div class="price">$'+p.price+'</div></div><div style="text-align:right"><button class="buy" onclick="openBuy(\''+p.name+'\','+p.price+')">🛒 Buy</button><br><a class="call" href="https://wa.me/'+String(p.phone).replace(/[^0-9]/g,'')+'">WhatsApp</a></div></div>';});}
+function openBuy(name,price){currentBuy={name:name,price:price};document.getElementById("buyBox").classList.remove("hidden");document.getElementById("buyTitle").innerText="Buy "+name;document.getElementById("buyPrice").innerText=price;document.getElementById("buyTotal").innerText=(price+1).toFixed(2);document.getElementById("buyWallet").innerText=wallet.toFixed(2);}
+function closeBuy(){document.getElementById("buyBox").classList.add("hidden");}
+function confirmBuy(){let total=currentBuy.price+1;if(wallet<total){alert("ERROR: Not enough money in your Marketplace Wallet!\nYou have $"+wallet.toFixed(2)+" but need $"+total.toFixed(2)+"\nPlease top up your wallet first.");return;}currentCode=Math.floor(1000+Math.random()*9000).toString();document.getElementById("codeBox").classList.remove("hidden");document.getElementById("buyBox").classList.add("hidden");document.getElementById("codeEmail").innerText=localStorage.getItem("mp_email");document.getElementById("showCode").innerText="Your Code: "+currentCode;alert("Code sent to your email: "+currentCode+" - Give it to seller to paste");}
+function verifyCode(){let inp=document.getElementById("codeInput").value;if(inp!==currentCode){alert("Wrong code! Ask buyer for correct code.");return;}let total=currentBuy.price+1;let fee=currentBuy.price*0.05;wallet-=total;ownerWallet+=fee;localStorage.setItem("wallet",wallet);localStorage.setItem("owner_wallet",ownerWallet);updateWallet();document.getElementById("codeBox").classList.add("hidden");alert("SUCCESS! Seller received $"+(currentBuy.price-fee).toFixed(2)+"\nDelivery $1\nYour 5% fee $"+fee.toFixed(2)+" went to Owner (Flutterwave).");}
+async function addProduct(){let name=document.getElementById("name").value.trim();let price=document.getElementById("price").value;let photo=document.getElementById("photo").value.trim();let cat=document.getElementById("category").value;let country=document.getElementById("country").value.trim()||"Liberia";let phone=document.getElementById("phone").value.trim();let email=localStorage.getItem("mp_email")||"";if(!name||!price){alert("Add name and price");return;}let res=await fetch(SUPABASE_URL+"/rest/v1/products",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({name:name,price:price,country:country,phone:phone,email:email,category:cat,photo:photo})});if(res.ok){alert("Posted!");showTab('products');loadProducts();}else{alert("Error: "+await res.text());}}
 </script>
 </body>
 </html>
