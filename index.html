@@ -139,4 +139,16 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
 </div>
 </div>
 </div>
-<script
+<script>
+let isLogin=false,currentBuy=null,allProducts=[],payType="Deposit";
+let R=0,REV=0,BAL=0,myPosts=[];
+function addRating(){R=Math.min(5,R+0.1);REV++;updateUI();return R.toFixed(1);}
+function updateUI(){document.getElementById("homeRating").innerText=R.toFixed(1);document.getElementById("pRating").innerText=R.toFixed(1);document.getElementById("pReviews").innerText=REV;document.getElementById("walletRating").innerText=R.toFixed(1);document.getElementById("homeBalance").innerText=BAL.toFixed(2);document.getElementById("walletBalance").innerText=BAL.toFixed(2);document.getElementById("pBalance").innerText=BAL.toFixed(2);}
+function toggleAuth(){isLogin=!isLogin;document.getElementById("authName").style.display=isLogin?"none":"block";document.getElementById("nameLabel").style.display=isLogin?"none":"block";document.getElementById("authBtn").innerText=isLogin?"LOGIN":"SIGN UP";document.getElementById("toggleBtn").innerText=isLogin?"Need account? Sign Up":"Already have account? Login";}
+function handleAuth(){
+let email=document.getElementById("authEmail").value.trim();
+let pass=document.getElementById("authPass").value;
+let name=document.getElementById("authName").value.trim();
+if(!email||!pass){document.getElementById("authMsg").style.color="red";document.getElementById("authMsg").innerText="Add email and password";return;}
+if(!isLogin&&!name){document.getElementById("authMsg").style.color="red";document.getElementById("authMsg").innerText="Add your Name";return;}
+if(!isLogin){R=0
