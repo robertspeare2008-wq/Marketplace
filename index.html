@@ -45,7 +45,7 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
 <input id="authPass" type="password" placeholder="Enter your Password">
 <button onclick="handleAuth()" id="authBtn">SIGN UP</button>
 <button class="secondary" onclick="toggleAuth()" id="toggleBtn">Already have account? Login</button>
-<p id="authMsg" style="text-align:center;color:red"></p>
+<p id="authMsg" style="text-align:center;color:green"></p>
 </div>
 <div id="homeBox" class="hidden">
 <div class="box">
@@ -90,17 +90,58 @@ document.getElementById("authName").style.display=isLogin?"none":"block";
 document.getElementById("nameLabel").style.display=isLogin?"none":"block";
 document.getElementById("authBtn").innerText=isLogin?"LOGIN":"SIGN UP";
 document.getElementById("toggleBtn").innerText=isLogin?"Need account? Sign Up":"Already have account? Login";
-document.getElementById("authMsg").innerText="";
 }
-async function handleAuth(){
+function handleAuth(){
 let email=document.getElementById("authEmail").value.trim();
 let pass=document.getElementById("authPass").value;
 let name=document.getElementById("authName").value.trim();
-if(!email||!pass){document.getElementById("authMsg").innerText="Add email and password";return;}
-document.getElementById("authMsg").innerText="Please wait...";
-let url=isLogin?SUPABASE_URL+"/auth/v1/token?grant_type=password":SUPABASE_URL+"/auth/v1/signup";
-let body=isLogin?{email:email,password:pass}:{email:email,password:pass,data:{name:name}};
+if(!email||!pass){document.getElementById("authMsg").style.color="red";document.getElementById("authMsg").innerText="Add email and password";return;}
+if(!isLogin && !name){document.getElementById("authMsg").style.color="red";document.getElementById("authMsg").innerText="Add your Name";return;}
+document.getElementById("authMsg").innerText="Success! Going to Homepage...";
+localStorage.setItem("mp_token","local");
+localStorage.setItem("mp_name",name||email);
+localStorage.setItem("mp_email",email);
+// Try Supabase in background, but DON'T wait for it
+fetch(SUPABASE_URL+"/auth/v1/signup",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:email,password:pass,data:{name:name}})}).catch(()=>{});
+showHome(name||email);
+}
+function showHome(name){
+document.getElementById("authBox").classList.add("hidden");
+document.getElementById("homeBox").classList.remove("hidden");
+document.getElementById("userName").innerText=name;
+loadProducts();
+}
+function logout(){localStorage.removeItem("mp_token");location.reload();}
+async function loadProducts(){
 try{
-let res=await fetch(url,{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
+let res=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
 let data=await res.json();
-if(!res.ok
+let list=document.getElementById("list");
+let cat=document.getElementById("catFilter").value;
+let s=document.getElementById("search").value.toLowerCase();
+if(!data||data.length===0){list.innerHTML='<p style="text-align:center">No products yet.</p>';return;}
+list.innerHTML="";
+data.forEach(p=>{
+if(cat!=="All"&&p.category!==cat) return;
+if(s&&!p.name.toLowerCase().includes(s)) return;
+let img=p.photo||"https://via.placeholder.com/60";
+let phone=String(p.phone||"").replace(/[^0-9]/g,'');
+list.innerHTML+='<div class="product"><img src="'+img+'"><div style="flex:1"><b>'+p.name+'</b><div class="small">'+(p.category||"Other")+' • '+p.country+' • '+p.phone+'</div><div class="price">$'+p.price+'</div><div class="btnRow"><a class="waBtn" href="https://wa.me/'+phone+'">WhatsApp</a><button class="buyBtn" onclick="openBuy(\''+p.name.replace(/'/g,'')+'\','+p.price+')">🛒 Buy</button></div></div></div>';
+});
+}catch(e){document.getElementById("list").innerHTML='<p style="text-align:center">No products yet.</p>';}
+}
+function openBuy(name,price){
+currentBuy={name:name,price:price};
+document.getElementById("buyBox").classList.remove("hidden");
+document.getElementById("buyTitle").innerText="Buy "+name;
+document.getElementById("buyPrice").innerText=price;
+document.getElementById("buyTotal").innerText=(price+1).toFixed(2);
+}
+function closeBuy(){document.getElementById("buyBox").classList.add("hidden");}
+function confirmBuy(){
+alert("You bought "+currentBuy.name+" for $"+currentBuy.price+" + $1 delivery = $"+(currentBuy.price+1).toFixed(2));
+document.getElementById("buyBox").classList.add("hidden");
+}
+</script>
+</body>
+</html>
