@@ -5,27 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marketplace</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial;background:#f0f2f5;margin:0}
-.header{background:#0a7a42;color:white;padding:20px 15px;text-align:center}
-.header h1{margin:0;font-size:28px}
+*{box-sizing:border-box}body{font-family:Arial;background:#f0f2f5;margin:0}
+.header{background:#0a7a42;color:white;padding:20px 15px;text-align:center}.header h1{margin:0;font-size:28px}
 .container{max-width:520px;margin:0 auto;padding:12px}
 .box{background:white;padding:14px;border-radius:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 label{display:block;margin-top:8px;font-weight:bold;font-size:14px}
 input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px;font-size:15px}
 button{width:100%;padding:13px;background:#0a7a42;color:white;border:none;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
 button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
-.row{display:flex;gap:10px;align-items:center}
-.row select{flex:1}
+.row{display:flex;gap:10px;align-items:center}.row select{flex:1}
 .row .profileBtn{width:auto;white-space:nowrap;background:white;color:#0a7a42;border:1px solid #0a7a42;padding:13px 16px}
-.bottomRow{display:flex;gap:10px;margin-top:10px}
-.bottomRow button{flex:1}
+.bottomRow{display:flex;gap:10px;margin-top:10px}.bottomRow button{flex:1}
 .product{background:white;padding:12px;border-radius:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
 .product img{width:60px;height:60px;object-fit:cover;border-radius:10px;background:#eee}
-.price{color:#0a7a42;font-weight:bold}
-.small{color:#666;font-size:12px}
+.price{color:#0a7a42;font-weight:bold}.small{color:#666;font-size:12px}
 .line{border:none;border-top:2px solid #ddd;margin:14px 0}
-.hidden{display:none}
+.hidden{display:none!important}
 .buyBtn{background:#ff8c00;color:white;padding:8px 12px;border-radius:20px;border:none;font-weight:bold;font-size:13px;width:auto;margin:0}
 .waBtn{background:#25D366;color:white;padding:8px 12px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold}
 .btnRow{display:flex;gap:6px;margin-top:6px}
@@ -66,7 +61,7 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
 <button class="profileBtn" onclick="showProfile()">👤 Profile</button>
 </div>
 <input id="search" placeholder="Search products..." oninput="loadProducts()">
-<p style="margin:12px 0 4px 0">Hi, <b id="userName">User</b> <button onclick="logout()" style="width:auto;padding:4px 10px;font-size:12px;background:#999">Logout</button></p>
+<p style="margin:12px 0 4px 0">Hi, <b id="userName">User</b> ⭐ <span id="homeRating">0.0</span> <button onclick="logout()" style="width:auto;padding:4px 10px;font-size:12px;background:#999">Logout</button></p>
 <h3 style="margin:8px 0">Products</h3>
 <div id="list"></div>
 <hr class="line">
@@ -88,7 +83,7 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
 <h3 style="margin:10px 0">Profile page</h3>
 <img id="profilePic" class="profilePic" src="https://via.placeholder.com/90">
 <button onclick="changePic()" style="width:auto;padding:8px 14px;font-size:13px">Pic+</button>
-<p><b>Name:</b> <span id="pName">User</span><br><b>Email:</b> <span id="pEmail"></span><br><b>Rating:</b> ⭐⭐⭐⭐⭐ 4.8 (12 reviews)</p>
+<p><b>Name:</b> <span id="pName">User</span><br><b>Email:</b> <span id="pEmail"></span><br><b>Rating:</b> ⭐ <span id="pRating">0.0</span> (<span id="pReviews">0</span> reviews)</p>
 <p><b>Items:</b> <span id="pItems">0</span></p>
 <hr class="line">
 <h4>All items sold</h4>
@@ -101,6 +96,20 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
 const SUPABASE_URL="https://vsjvjteqwbddeqqnzecj.supabase.co";
 const SUPABASE_KEY="sb_publishable_rWeKKm9yH2hz2vwp4wmM1g_326Omh01";
 let isLogin=false;let currentBuy=null;let allProducts=[];
+function getRating(){return parseFloat(localStorage.getItem("mp_rating")||"0");}
+function getReviews(){return parseInt(localStorage.getItem("mp_reviews")||"0");}
+function addRating(){
+let r=getRating()+0.1;if(r>5)r=5;
+localStorage.setItem("mp_rating",r.toFixed(1));
+localStorage.setItem("mp_reviews",getReviews()+1);
+updateRatingUI();
+return r.toFixed(1);
+}
+function updateRatingUI(){
+document.getElementById("homeRating").innerText=getRating().toFixed(1);
+document.getElementById("pRating").innerText=getRating().toFixed(1);
+document.getElementById("pReviews").innerText=getReviews();
+}
 function toggleAuth(){
 isLogin=!isLogin;
 document.getElementById("authName").style.display=isLogin?"none":"block";
@@ -114,6 +123,12 @@ let pass=document.getElementById("authPass").value;
 let name=document.getElementById("authName").value.trim();
 if(!email||!pass){document.getElementById("authMsg").style.color="red";document.getElementById("authMsg").innerText="Add email and password";return;}
 if(!isLogin && !name){document.getElementById("authMsg").style.color="red";document.getElementById("authMsg").innerText="Add your Name";return;}
+// NEW USER = START 0.0 RATING
+if(!isLogin){
+localStorage.setItem("mp_rating","0.0");
+localStorage.setItem("mp_reviews","0");
+}
+document.getElementById("authMsg").style.color="green";
 document.getElementById("authMsg").innerText="Success! Going to Homepage...";
 localStorage.setItem("mp_token","local");
 localStorage.setItem("mp_name",name||email);
@@ -125,6 +140,7 @@ document.getElementById("authBox").classList.add("hidden");
 document.getElementById("homeBox").classList.remove("hidden");
 document.getElementById("profileBox").classList.add("hidden");
 document.getElementById("userName").innerText=name;
+updateRatingUI();
 loadProducts();
 }
 function logout(){localStorage.removeItem("mp_token");location.reload();}
@@ -133,6 +149,7 @@ document.getElementById("homeBox").classList.add("hidden");
 document.getElementById("profileBox").classList.remove("hidden");
 document.getElementById("pName").innerText=localStorage.getItem("mp_name")||"User";
 document.getElementById("pEmail").innerText=localStorage.getItem("mp_email")||"";
+updateRatingUI();
 let pic=localStorage.getItem("mp_pic");if(pic)document.getElementById("profilePic").src=pic;
 let myEmail=localStorage.getItem("mp_email");
 let mine=allProducts.filter(p=>p.email===myEmail);
@@ -159,5 +176,25 @@ if(s&&!p.name.toLowerCase().includes(s)) return;
 let img=p.photo||"https://via.placeholder.com/60";
 let phone=String(p.phone||"").replace(/[^0-9]/g,'');
 let sellerName=p.email? p.email.split("@")[0] : "Seller";
-let sellerPic="https://via.placeholder.com/28";
-list.innerHTML+='<div class="product"><img src="'+img+'"><div style="flex:1"><div class="sellerRow"><img class="sellerPic" src="'+sellerPic+'"><span class="small"><b>'+sellerName+'</b> ⭐ 4.8</span></div><b>'+p.name+'</b><div class="small">'+(p.category||"Other")+' • '+p.country+' • '+p.phone+'</div><div class="price">$'+p.price+'</div><div class="btnRow"><a class="
+// If it's your own product, show YOUR real rating, else show 0.0 for new sellers
+let sellerRating = (p.email===localStorage.getItem("mp_email")) ? getRating().toFixed(1) : "0.0";
+list.innerHTML+='<div class="product"><img src="'+img+'"><div style="flex:1"><div class="sellerRow"><img class="sellerPic" src="https://via.placeholder.com/28"><span class="small"><b>'+sellerName+'</b> ⭐ '+sellerRating+'</span></div><b>'+p.name+'</b><div class="small">'+(p.category||"Other")+' • '+p.country+' • '+p.phone+'</div><div class="price">$'+p.price+'</div><div class="btnRow"><a class="waBtn" href="https://wa.me/'+phone+'">WhatsApp</a><button class="buyBtn" onclick="openBuy(\''+p.name.replace(/'/g,'')+'\','+p.price+')">🛒 Buy</button></div></div></div>';
+});
+}catch(e){document.getElementById("list").innerHTML='<p style="text-align:center">No products yet.</p>';}
+}
+function openBuy(name,price){
+currentBuy={name:name,price:price};
+document.getElementById("buyBox").classList.remove("hidden");
+document.getElementById("buyTitle").innerText="Buy "+name;
+document.getElementById("buyPrice").innerText=price;
+document.getElementById("buyTotal").innerText=(price+1).toFixed(2);
+}
+function closeBuy(){document.getElementById("buyBox").classList.add("hidden");}
+function confirmBuy(){
+let newRating=addRating();
+alert("You bought "+currentBuy.name+"!\nYour Rating is now ⭐ "+newRating+" (+0.1 for trust)\nSell something and you get +0.1 again.");
+document.getElementById("buyBox").classList.add("hidden");
+}
+</script>
+</body>
+</html>
