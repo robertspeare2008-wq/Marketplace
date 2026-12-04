@@ -10,20 +10,27 @@ body{font-family:Arial;background:#f0f2f5;margin:0}
 .header{background:#0a7a42;color:white;padding:22px 15px;text-align:center}
 .header h1{margin:0;font-size:28px}
 .container{max-width:500px;margin:0 auto;padding:15px}
-.box{background:white;padding:20px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.box{background:white;padding:15px;border-radius:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 label{display:block;margin-top:10px;font-weight:bold;font-size:14px}
-input{width:100%;padding:14px;margin:6px 0 4px 0;border:1px solid #ddd;border-radius:12px;font-size:15px}
-button{width:100%;padding:14px;background:#0a7a42;color:white;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px}
-button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42;margin-top:8px}
+input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px;font-size:15px}
+button{width:100%;padding:14px;background:#0a7a42;color:white;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
+button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
+button.profileBtn{background:white;color:#0a7a42;border:1px solid #0a7a42}
+.product{background:white;padding:12px;border-radius:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.product img{width:65px;height:65px;object-fit:cover;border-radius:10px;background:#eee}
+.price{color:#0a7a42;font-weight:bold}
+.small{color:#666;font-size:12px}
+.line{border:none;border-top:2px solid #ddd;margin:18px 0}
+.hidden{display:none}
 </style>
 </head>
 <body>
 <div class="header"><h1>MARKETPLACE</h1><p>Buy & Sell - Global - No Scams</p></div>
 <div class="container">
-<div class="box">
+<div id="authBox" class="box">
 <h2 style="text-align:center;margin:0">MARKETPLACE</h2>
 <p style="text-align:center;color:#666;font-size:13px">Create your account to start buying & selling</p>
-<label>Name</label>
+<label id="nameLabel">Name</label>
 <input id="authName" placeholder="Enter your Name">
 <label>Email</label>
 <input id="authEmail" type="email" placeholder="Enter your Email">
@@ -33,6 +40,31 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42;margin-
 <button class="secondary" onclick="toggleAuth()" id="toggleBtn">Already have account? Login</button>
 <p id="authMsg" style="text-align:center;color:red"></p>
 </div>
+<div id="homeBox" class="hidden">
+<div class="box">
+<label>Categories 🔻</label>
+<select id="catFilter" onchange="loadProducts()">
+<option value="All">All Categories</option>
+<option value="Phones">📱 Phones</option>
+<option value="Clothes">👕 Clothes</option>
+<option value="Shoes">👟 Shoes</option>
+<option value="Electronics">💻 Electronics</option>
+<option value="Food">🍔 Food</option>
+<option value="Other">📦 Other</option>
+</select>
+<input id="search" placeholder="Search products..." oninput="loadProducts()">
+</div>
+<div class="box" style="display:flex;justify-content:space-between;align-items:center">
+<span>Hi, <b id="userName">User</b></span>
+<button class="profileBtn" style="width:auto;padding:10px 18px" onclick="alert('Profile will open here')">👤 Profile</button>
+</div>
+<div class="box">
+<h3 style="margin:0 0 10px 0">Products</h3>
+<div id="list"></div>
+</div>
+<hr class="line">
+<button onclick="alert('Post Product will open here')">+ Post</button>
+</div>
 </div>
 <script>
 const SUPABASE_URL="https://vsjvjteqwbddeqqnzecj.supabase.co";
@@ -41,7 +73,7 @@ let isLogin=false;
 function toggleAuth(){
 isLogin=!isLogin;
 document.getElementById("authName").style.display=isLogin?"none":"block";
-document.querySelectorAll("label")[0].style.display=isLogin?"none":"block";
+document.getElementById("nameLabel").style.display=isLogin?"none":"block";
 document.getElementById("authBtn").innerText=isLogin?"LOGIN":"SIGN UP";
 document.getElementById("toggleBtn").innerText=isLogin?"Need account? Sign Up":"Already have account? Login";
 }
@@ -61,7 +93,32 @@ document.getElementById("authMsg").innerText="Account created! Now tap Login";
 toggleAuth();
 return;
 }
-alert("Login Success! Welcome "+(name||email));
+localStorage.setItem("mp_token",data.access_token);
+localStorage.setItem("mp_name",name||email);
+localStorage.setItem("mp_email",email);
+showHome(name||email);
+}
+function showHome(name){
+document.getElementById("authBox").classList.add("hidden");
+document.getElementById("homeBox").classList.remove("hidden");
+document.getElementById("userName").innerText=name;
+loadProducts();
+}
+if(localStorage.getItem("mp_token")){showHome(localStorage.getItem("mp_name")||"User");}
+async function loadProducts(){
+let res=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
+let data=await res.json();
+let list=document.getElementById("list");
+let cat=document.getElementById("catFilter").value;
+let s=document.getElementById("search").value.toLowerCase();
+if(!data||data.length===0){list.innerHTML='<p style="text-align:center">No products yet.</p>';return;}
+list.innerHTML="";
+data.forEach(p=>{
+if(cat!=="All"&&p.category!==cat) return;
+if(s&&!p.name.toLowerCase().includes(s)) return;
+let img=p.photo||"https://via.placeholder.com/65";
+list.innerHTML+='<div class="product"><img src="'+img+'"><div style="flex:1"><b>'+p.name+'</b><div class="small">'+(p.category||"Other")+' • '+p.country+'</div><div class="price">$'+p.price+'</div></div></div>';
+});
 }
 </script>
 </body>
