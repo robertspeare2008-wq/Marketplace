@@ -1,4 +1,6 @@
- <!DOCTYPE html>
+  
+
+<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -24,9 +26,11 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
 .buyBtn{background:#ff8c00;color:white;padding:8px 12px;border-radius:20px;border:none;font-weight:bold;font-size:13px;width:auto;margin:0}
 .waBtn{background:#25D366;color:white;padding:8px 12px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold}
 .btnRow{display:flex;gap:6px;margin-top:6px}
-.sellerRow{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.sellerRow{display:flex;align-items:center;gap:6px;margin-bottom:4px;cursor:pointer;background:#f9f9f9;padding:4px 6px;border-radius:20px}
 .sellerPic{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#ddd}
 .profilePic{width:90px;height:90px;border-radius:50%;object-fit:cover;background:#eee;display:block;margin:0 auto}
+.walletCard{background:#0a7a42;color:white;padding:20px;border-radius:16px;text-align:center;margin-bottom:10px}
+.walletCard h2{margin:0;font-size:14px}.walletCard .bal{font-size:36px;font-weight:bold;margin:6px 0}
 </style>
 </head>
 <body>
@@ -61,106 +65,118 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
 <button class="profileBtn" onclick="showProfile()">👤 Profile</button>
 </div>
 <input id="search" placeholder="Search products..." oninput="loadProducts()">
-<p style="margin:12px 0 4px 0">Hi, <b id="userName">User</b> ⭐ <span id="homeRating">0.0</span> <button onclick="logout()" style="width:auto;padding:4px 10px;font-size:12px;background:#999">Logout</button></p>
-<h3 style="margin:8px 0">Products</h3>
+<p style="margin:12px 0 4px 0">Hi, <b id="userName">User</b> ⭐ <span id="homeRating">0.0</span> | 💰 $<span id="homeBalance">0.00</span> <button onclick="logout()" style="width:auto;padding:4px 10px;font-size:12px;background:#999">Logout</button></p>
+<h3 style="margin:8px 0">Products - Tap seller profile to view</h3>
 <div id="list"></div>
 <hr class="line">
 <div class="bottomRow">
-<button onclick="alert('Wallet will open here')" style="background:#ff8c00">Wallet</button>
-<button onclick="alert('Post Product will open here')">+ Post</button>
+<button onclick="showWallet()" style="background:#ff8c00">Wallet</button>
+<button onclick="alert('Post Product - coming next!')">+ Post</button>
 </div>
 </div>
 <div id="buyBox" class="box hidden">
 <h3 id="buyTitle">Buy Product</h3>
-<p>Price: $<span id="buyPrice"></span><br>Delivery Fee: $1.00<br><b>Total: $<span id="buyTotal"></span></b></p>
-<button onclick="confirmBuy()">Confirm Buy</button>
+<p>Price: $<span id="buyPrice"></span><br>Delivery Fee: $1.00<br><b>Total: $<span id="buyTotal"></span></b><br>Wallet Balance: $<span id="buyBalance"></span></p>
+<button onclick="confirmBuy()">Confirm Buy - Pay from Wallet</button>
 <button class="secondary" onclick="closeBuy()">Cancel</button>
 </div>
 </div>
 <div id="profileBox" class="hidden">
 <div class="box" style="text-align:center">
 <button class="secondary" onclick="hideProfile()" style="width:auto;float:left">← Back</button>
-<h3 style="margin:10px 0">Profile page</h3>
+<h3 style="margin:10px 0" id="profileTitle">Profile page</h3>
 <img id="profilePic" class="profilePic" src="https://via.placeholder.com/90">
-<button onclick="changePic()" style="width:auto;padding:8px 14px;font-size:13px">Pic+</button>
-<p><b>Name:</b> <span id="pName">User</span><br><b>Email:</b> <span id="pEmail"></span><br><b>Rating:</b> ⭐ <span id="pRating">0.0</span> (<span id="pReviews">0</span> reviews)</p>
+<button id="picBtn" onclick="changePic()" style="width:auto;padding:8px 14px;font-size:13px">Pic+</button>
+<p><b>Name:</b> <span id="pName">User</span><br><b>Email:</b> <span id="pEmail"></span><br><b>Rating:</b> ⭐ <span id="pRating">0.0</span> (<span id="pReviews">0</span> reviews)<br><b>Wallet:</b> $<span id="pBalance">0.00</span></p>
 <p><b>Items:</b> <span id="pItems">0</span></p>
+<button onclick="showWallet()">Go to Wallet 💰</button>
 <hr class="line">
 <h4>All items sold</h4>
 <div id="myItems"></div>
 <button class="secondary" onclick="hideProfile()">Close Profile</button>
 </div>
 </div>
+<div id="walletBox" class="hidden">
+<div class="box">
+<button class="secondary" onclick="hideWallet()" style="width:auto">← Back to Homepage</button>
+<h3 style="text-align:center">MARKETPLACE WALLET</h3>
+<div class="walletCard">
+<h2>BALANCE</h2>
+<div class="bal">$<span id="walletBalance">0.00</span></div>
+<p style="margin:0;font-size:13px">Hi <span id="walletName">User</span> ⭐ <span id="walletRating">0.0</span></p>
+</div>
+<div class="bottomRow">
+<button onclick="openPay('Deposit')">Deposit</button>
+<button onclick="openPay('Withdrawal')" class="secondary">Withdrawal</button>
+</div>
+<div id="payBox" class="hidden" style="margin-top:12px">
+<h4 id="payTitle">Deposit</h4>
+<label>Choose Payment</label>
+<select id="payMethod" onchange="updatePayInfo()">
+<option value="Orange">🟠 Orange Money - LBR</option>
+<option value="MTN">🟡 Lonestar Cell MTN - MoMo</option>
+</select>
+<p id="payInfo" style="font-size:13px;color:#333;background:#fff3e0;padding:10px;border-radius:10px">Orange Money: Dial *144# to confirm payment</p>
+<label>Phone Number</label>
+<input id="payPhone" placeholder="e.g 0770 123 456">
+<label>Amount ($)</label>
+<input id="payAmount" type="number" placeholder="e.g 10">
+<button onclick="confirmPay()" id="payBtn">Confirm Deposit</button>
+<p id="payMsg" style="text-align:center;color:green"></p>
+</div>
+<hr class="line">
+<h4>History</h4>
+<div id="walletHistory"><p class="small">No transactions yet.</p></div>
+<button class="secondary" onclick="hideWallet()">Back to Homepage</button>
+</div>
+</div>
 </div>
 <script>
 const SUPABASE_URL="https://vsjvjteqwbddeqqnzecj.supabase.co";
 const SUPABASE_KEY="sb_publishable_rWeKKm9yH2hz2vwp4wmM1g_326Omh01";
-let isLogin=false;let currentBuy=null;let allProducts=[];
+let isLogin=false;let currentBuy=null;let allProducts=[];let payType="Deposit";
 function getRating(){return parseFloat(localStorage.getItem("mp_rating")||"0");}
 function getReviews(){return parseInt(localStorage.getItem("mp_reviews")||"0");}
-function addRating(){
-let r=getRating()+0.1;if(r>5)r=5;
-localStorage.setItem("mp_rating",r.toFixed(1));
-localStorage.setItem("mp_reviews",getReviews()+1);
-updateRatingUI();
-return r.toFixed(1);
-}
-function updateRatingUI(){
-document.getElementById("homeRating").innerText=getRating().toFixed(1);
-document.getElementById("pRating").innerText=getRating().toFixed(1);
-document.getElementById("pReviews").innerText=getReviews();
-}
-function toggleAuth(){
-isLogin=!isLogin;
-document.getElementById("authName").style.display=isLogin?"none":"block";
-document.getElementById("nameLabel").style.display=isLogin?"none":"block";
-document.getElementById("authBtn").innerText=isLogin?"LOGIN":"SIGN UP";
-document.getElementById("toggleBtn").innerText=isLogin?"Need account? Sign Up":"Already have account? Login";
-}
+function getBalance(){return parseFloat(localStorage.getItem("mp_balance")||"0");}
+function addRating(){let r=getRating()+0.1;if(r>5)r=5;localStorage.setItem("mp_rating",r.toFixed(1));localStorage.setItem("mp_reviews",getReviews()+1);updateAllUI();return r.toFixed(1);}
+function updateAllUI(){document.getElementById("homeRating").innerText=getRating().toFixed(1);document.getElementById("pRating").innerText=getRating().toFixed(1);document.getElementById("pReviews").innerText=getReviews();document.getElementById("walletRating").innerText=getRating().toFixed(1);document.getElementById("homeBalance").innerText=getBalance().toFixed(2);document.getElementById("walletBalance").innerText=getBalance().toFixed(2);document.getElementById("pBalance").innerText=getBalance().toFixed(2);}
+function toggleAuth(){isLogin=!isLogin;document.getElementById("authName").style.display=isLogin?"none":"block";document.getElementById("nameLabel").style.display=isLogin?"none":"block";document.getElementById("authBtn").innerText=isLogin?"LOGIN":"SIGN UP";document.getElementById("toggleBtn").innerText=isLogin?"Need account? Sign Up":"Already have account? Login";}
 function handleAuth(){
 let email=document.getElementById("authEmail").value.trim();
 let pass=document.getElementById("authPass").value;
 let name=document.getElementById("authName").value.trim();
 if(!email||!pass){document.getElementById("authMsg").style.color="red";document.getElementById("authMsg").innerText="Add email and password";return;}
 if(!isLogin && !name){document.getElementById("authMsg").style.color="red";document.getElementById("authMsg").innerText="Add your Name";return;}
-// NEW USER = START 0.0 RATING
-if(!isLogin){
-localStorage.setItem("mp_rating","0.0");
-localStorage.setItem("mp_reviews","0");
-}
+if(!isLogin){localStorage.setItem("mp_rating","0.0");localStorage.setItem("mp_reviews","0");if(!localStorage.getItem("mp_balance"))localStorage.setItem("mp_balance","0");}
 document.getElementById("authMsg").style.color="green";
 document.getElementById("authMsg").innerText="Success! Going to Homepage...";
-localStorage.setItem("mp_token","local");
-localStorage.setItem("mp_name",name||email);
-localStorage.setItem("mp_email",email);
+localStorage.setItem("mp_token","local");localStorage.setItem("mp_name",name||email);localStorage.setItem("mp_email",email);
 showHome(name||email);
 }
-function showHome(name){
-document.getElementById("authBox").classList.add("hidden");
-document.getElementById("homeBox").classList.remove("hidden");
-document.getElementById("profileBox").classList.add("hidden");
-document.getElementById("userName").innerText=name;
-updateRatingUI();
-loadProducts();
-}
+function showHome(name){document.getElementById("authBox").classList.add("hidden");document.getElementById("homeBox").classList.remove("hidden");document.getElementById("profileBox").classList.add("hidden");document.getElementById("walletBox").classList.add("hidden");document.getElementById("userName").innerText=name;updateAllUI();loadProducts();}
 function logout(){localStorage.removeItem("mp_token");location.reload();}
-function showProfile(){
-document.getElementById("homeBox").classList.add("hidden");
-document.getElementById("profileBox").classList.remove("hidden");
-document.getElementById("pName").innerText=localStorage.getItem("mp_name")||"User";
-document.getElementById("pEmail").innerText=localStorage.getItem("mp_email")||"";
-updateRatingUI();
-let pic=localStorage.getItem("mp_pic");if(pic)document.getElementById("profilePic").src=pic;
-let myEmail=localStorage.getItem("mp_email");
-let mine=allProducts.filter(p=>p.email===myEmail);
-document.getElementById("pItems").innerText=mine.length;
-let div=document.getElementById("myItems");
-if(mine.length===0){div.innerHTML='<p>No items sold yet.</p>';return;}
-div.innerHTML="";
-mine.forEach(p=>{div.innerHTML+='<div class="product"><img src="'+(p.photo||"https://via.placeholder.com/60")+'"><div style="flex:1"><b>'+p.name+'</b><div class="price">$'+p.price+'</div><div class="small">Sold</div></div></div>';});
-}
+function showProfile(){document.getElementById("homeBox").classList.add("hidden");document.getElementById("walletBox").classList.add("hidden");document.getElementById("profileBox").classList.remove("hidden");document.getElementById("profileTitle").innerText="Profile page";document.getElementById("picBtn").style.display="inline-block";document.getElementById("pName").innerText=localStorage.getItem("mp_name")||"User";document.getElementById("pEmail").innerText=localStorage.getItem("mp_email")||"";updateAllUI();let pic=localStorage.getItem("mp_pic");if(pic)document.getElementById("profilePic").src=pic;else document.getElementById("profilePic").src="https://via.placeholder.com/90";let myEmail=localStorage.getItem("mp_email");let mine=allProducts.filter(p=>p.email===myEmail);document.getElementById("pItems").innerText=mine.length;showItems(mine);}
+function showSellerProfile(sellerEmail,sellerName){document.getElementById("homeBox").classList.add("hidden");document.getElementById("profileBox").classList.remove("hidden");document.getElementById("profileTitle").innerText=sellerName+"'s Profile";document.getElementById("picBtn").style.display="none";document.getElementById("pName").innerText=sellerName;document.getElementById("pEmail").innerText=sellerEmail||"";document.getElementById("profilePic").src="https://via.placeholder.com/90";let isMe=sellerEmail===localStorage.getItem("mp_email");document.getElementById("pRating").innerText=isMe?getRating().toFixed(1):"0.0";document.getElementById("pReviews").innerText=isMe?getReviews():"0";document.getElementById("pBalance").innerText=isMe?getBalance().toFixed(2):"0.00";let mine=allProducts.filter(p=>p.email===sellerEmail);document.getElementById("pItems").innerText=mine.length;showItems(mine);}
+function showItems(mine){let div=document.getElementById("myItems");if(mine.length===0){div.innerHTML='<p>No items sold yet.</p>';return;}div.innerHTML="";mine.forEach(p=>{div.innerHTML+='<div class="product"><img src="'+(p.photo||"https://via.placeholder.com/60")+'"><div style="flex:1"><b>'+p.name+'</b><div class="price">$'+p.price+'</div><div class="small">Sold / Listed</div></div></div>';});}
 function hideProfile(){document.getElementById("profileBox").classList.add("hidden");document.getElementById("homeBox").classList.remove("hidden");}
 function changePic(){let url=prompt("Paste your Profile Pic URL:");if(url){localStorage.setItem("mp_pic",url);document.getElementById("profilePic").src=url;}}
+function showWallet(){document.getElementById("homeBox").classList.add("hidden");document.getElementById("profileBox").classList.add("hidden");document.getElementById("walletBox").classList.remove("hidden");document.getElementById("walletName").innerText=localStorage.getItem("mp_name")||"User";updateAllUI();loadHistory();}
+function hideWallet(){document.getElementById("walletBox").classList.add("hidden");document.getElementById("homeBox").classList.remove("hidden");updateAllUI();}
+function openPay(type){payType=type;document.getElementById("payBox").classList.remove("hidden");document.getElementById("payTitle").innerText=type;document.getElementById("payBtn").innerText="Confirm "+type;updatePayInfo();}
+function updatePayInfo(){let m=document.getElementById("payMethod").value;if(m==="Orange"){document.getElementById("payInfo").innerText="🟠 Orange Money - LBR\nDial *144# to confirm payment\nYou will get SMS to approve.";}else{document.getElementById("payInfo").innerText="🟡 Lonestar Cell MTN - MoMo\nDial *156# to confirm payment\nYou will get SMS to approve.";}}
+function confirmPay(){
+let phone=document.getElementById("payPhone").value.trim();
+let amt=parseFloat(document.getElementById("payAmount").value);
+let method=document.getElementById("payMethod").value;
+if(!phone||!amt||amt<=0){document.getElementById("payMsg").style.color="red";document.getElementById("payMsg").innerText="Add phone + amount";return;}
+if(payType==="Withdrawal" && amt>getBalance()){document.getElementById("payMsg").style.color="red";document.getElementById("payMsg").innerText="Not enough balance!";return;}
+let bal=getBalance();if(payType==="Deposit"){bal+=amt;}else{bal-=amt;}
+localStorage.setItem("mp_balance",bal.toFixed(2));
+let hist=JSON.parse(localStorage.getItem("mp_hist")||"[]");hist.unshift(payType+" - "+method+" - $"+amt+" - "+phone);localStorage.setItem("mp_hist",JSON.stringify(hist));
+updateAllUI();loadHistory();
+document.getElementById("payMsg").style.color="green";document.getElementById("payMsg").innerText=payType+" of $"+amt+" via "+method+" sent! Dial "+(method==="Orange"?"*144#":"*156#");
+}
+function loadHistory(){let hist=JSON.parse(localStorage.getItem("mp_hist")||"[]");let div=document.getElementById("walletHistory");if(hist.length===0){div.innerHTML='<p class="small">No transactions yet.</p>';return;}div.innerHTML="";hist.forEach(h=>{div.innerHTML+='<div class="small" style="padding:8px;background:#f9f9f9;border-radius:8px;margin-bottom:6px">'+h+'</div>';});}
 async function loadProducts(){
 try{
 let res=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
@@ -170,30 +186,29 @@ let cat=document.getElementById("catFilter").value;
 let s=document.getElementById("search").value.toLowerCase();
 if(!data||data.length===0){list.innerHTML='<p style="text-align:center">No products yet.</p>';return;}
 list.innerHTML="";
-data.forEach(p=>{
+data.forEach((p,i)=>{
 if(cat!=="All"&&p.category!==cat) return;
 if(s&&!p.name.toLowerCase().includes(s)) return;
 let img=p.photo||"https://via.placeholder.com/60";
 let phone=String(p.phone||"").replace(/[^0-9]/g,'');
 let sellerName=p.email? p.email.split("@")[0] : "Seller";
-// If it's your own product, show YOUR real rating, else show 0.0 for new sellers
-let sellerRating = (p.email===localStorage.getItem("mp_email")) ? getRating().toFixed(1) : "0.0";
-list.innerHTML+='<div class="product"><img src="'+img+'"><div style="flex:1"><div class="sellerRow"><img class="sellerPic" src="https://via.placeholder.com/28"><span class="small"><b>'+sellerName+'</b> ⭐ '+sellerRating+'</span></div><b>'+p.name+'</b><div class="small">'+(p.category||"Other")+' • '+p.country+' • '+p.phone+'</div><div class="price">$'+p.price+'</div><div class="btnRow"><a class="waBtn" href="https://wa.me/'+phone+'">WhatsApp</a><button class="buyBtn" onclick="openBuy(\''+p.name.replace(/'/g,'')+'\','+p.price+')">🛒 Buy</button></div></div></div>';
+let sellerEmail=p.email||"";
+let sellerRating=(p.email===localStorage.getItem("mp_email"))?getRating().toFixed(1):"0.0";
+list.innerHTML+='<div class="product"><img src="'+img+'"><div style="flex:1"><div class="sellerRow" onclick="showSellerProfile(\''+sellerEmail+'\',\''+sellerName.replace(/'/g,'')+'\')"><img class="sellerPic" src="https://via.placeholder.com/28"><span class="small"><b>'+sellerName+'</b> ⭐ '+sellerRating+' 👉 View</span></div><b>'+p.name+'</b><div class="small">'+(p.category||"Other")+' • '+p.country+' • '+p.phone+'</div><div class="price">$'+p.price+'</div><div class="btnRow"><a class="waBtn" href="https://wa.me/'+phone+'">WhatsApp</a><button class="buyBtn" onclick="openBuy(\''+p.name.replace(/'/g,'')+'\','+p.price+')">🛒 Buy</button></div></div></div>';
 });
 }catch(e){document.getElementById("list").innerHTML='<p style="text-align:center">No products yet.</p>';}
 }
-function openBuy(name,price){
-currentBuy={name:name,price:price};
-document.getElementById("buyBox").classList.remove("hidden");
-document.getElementById("buyTitle").innerText="Buy "+name;
-document.getElementById("buyPrice").innerText=price;
-document.getElementById("buyTotal").innerText=(price+1).toFixed(2);
-}
+function openBuy(name,price){currentBuy={name:name,price:price};document.getElementById("buyBox").classList.remove("hidden");document.getElementById("buyTitle").innerText="Buy "+name;document.getElementById("buyPrice").innerText=price;document.getElementById("buyTotal").innerText=(price+1).toFixed(2);document.getElementById("buyBalance").innerText=getBalance().toFixed(2);}
 function closeBuy(){document.getElementById("buyBox").classList.add("hidden");}
 function confirmBuy(){
+let total=currentBuy.price+1;
+if(getBalance()<total){alert("Not enough Wallet Balance! Go to Wallet > Deposit first.\nYou need $"+total+" but you have $"+getBalance().toFixed(2));showWallet();return;}
+let bal=getBalance()-total;localStorage.setItem("mp_balance",bal.toFixed(2));
+let hist=JSON.parse(localStorage.getItem("mp_hist")||"[]");hist.unshift("Buy - "+currentBuy.name+" - $"+total);localStorage.setItem("mp_hist",JSON.stringify(hist));
 let newRating=addRating();
-alert("You bought "+currentBuy.name+"!\nYour Rating is now ⭐ "+newRating+" (+0.1 for trust)\nSell something and you get +0.1 again.");
+alert("Paid from Wallet!\nYou bought "+currentBuy.name+" for $"+total+"\nNew Balance: $"+bal.toFixed(2)+"\nNew Rating: ⭐ "+newRating+" (+0.1)");
 document.getElementById("buyBox").classList.add("hidden");
+updateAllUI();
 }
 </script>
 </body>
