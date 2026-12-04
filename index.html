@@ -1,16 +1,313 @@
- <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marketplace</title><style>*{box-sizing:border-box}body{font-family:Arial;background:#f0f2f5;margin:0}.header{background:#0a7a42;color:#fff;padding:20px;text-align:center}.container{max-width:520px;margin:auto;padding:12px}.box{background:#fff;padding:14px;border-radius:14px;margin-bottom:10px}label{display:block;margin-top:8px;font-weight:bold;font-size:14px}input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px;font-size:15px}button{width:100%;padding:13px;background:#0a7a42;color:#fff;border:none;border-radius:12px;font-weight:bold;margin-top:8px}button.s{background:#fff;color:#0a7a42;border:1px solid #0a7a42}.row{display:flex;gap:10px}.row select{flex:1}.row .p{width:auto;background:#fff;color:#0a7a42;border:1px solid #0a7a42;padding:13px}.br{display:flex;gap:10px}.br button{flex:1}.product{background:#fff;padding:12px;border-radius:12px;margin-bottom:10px;display:flex;gap:10px}.product img{width:60px;height:60px;object-fit:cover;border-radius:10px}.price{color:#0a7a42;font-weight:bold}.small{color:#666;font-size:12px}.hidden{display:none!important}.buy{background:#ff8c00;color:#fff;padding:8px 12px;border-radius:20px;border:none;width:auto;margin:0}.wa{background:#25D366;color:#fff;padding:8px 12px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold}.sr{display:flex;gap:6px;cursor:pointer;background:#f9f9f9;padding:4px;border-radius:20px}.pp{width:90px;height:90px;border-radius:50%;object-fit:cover;display:block;margin:auto}.wc{background:#0a7a42;color:#fff;padding:20px;border-radius:16px;text-align:center}.wc .b{font-size:36px;font-weight:bold}.pb{width:110px;height:110px;border-radius:16px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;cursor:pointer;margin:auto;overflow:hidden}.pb img{width:100%;height:100%;object-fit:cover}</style></head><body><div class="header"><h1>MARKETPLACE</h1><p>Buy & Sell - No Scams</p></div><div class="container"><div id="a" class="box"><h2 style="text-align:center;margin:0">MARKETPLACE</h2><label id="nl">Name</label><input id="an" placeholder="Name"><label>Email</label><input id="ae" placeholder="Email"><label>Password</label><input id="ap" type="password" placeholder="Password"><button onclick="H()">SIGN UP</button><button class="s" onclick="T()">Already have account? Login</button><p id="am" style="text-align:center;color:green"></p></div><div id="h" class="hidden"><div class="box"><div class="row"><select id="cf" onchange="L()"><option value="All">Categories 🔻</option><option value="All">All</option><option>Phones</option><option>Clothes</option><option>Shoes</option><option>Electronics</option><option>Food</option><option>Other</option></select><button class="p" onclick="SP()">👤 Profile</button></div><input placeholder="Search..." oninput="L()" id="se"><p>Hi <b id="un">User</b> ⭐ <span id="hr">0.0</span> | 💰 $<span id="hb">0.00</span></p><h3>Products</h3><div id="list"></div><div class="br"><button onclick="SW()" style="background:#ff8c00">Wallet</button><button onclick="SO()">+ Post</button></div></div><div id="bb" class="box hidden"><h3 id="bt">Buy</h3><p>Total: $<span id="bp"></span> | Balance: $<span id="bbal"></span></p><button onclick="CB()">Confirm Buy</button><button class="s" onclick="document.getElementById('bb').style.display='none'">Cancel</button></div></div><div id="pf" class="hidden"><div class="box" style="text-align:center"><button class="s" onclick="HP()" style="width:auto;float:left">← Back</button><h3 id="pt">Profile</h3><img id="pp" class="pp" src="https://via.placeholder.com/90"><button onclick="CP()" style="width:auto">Pic+</button><p><b id="pn">User</b><br><span id="pe"></span><br>⭐ <span id="pr">0.0</span> (<span id="pv">0</span>) | 💰 $<span id="pb2">0.00</span><br>Items: <span id="pi">0</span></p><button onclick="SW()">Wallet 💰</button><button onclick="SO()">+ Post</button><div id="mi"></div><button class="s" onclick="HP()">Close</button></div></div><div id="w" class="hidden"><div class="box"><button class="s" onclick="HW()" style="width:auto">← Back</button><h3 style="text-align:center">MARKETPLACE WALLET</h3><div class="wc"><div>BALANCE</div><div class="b">$<span id="wb">0.00</span></div><p id="wn">User ⭐ 0.0</p></div><div class="br"><button onclick="OP('Deposit')">Deposit</button><button class="s" onclick="OP('Withdrawal')">Withdrawal</button></div><div id="pay" class="hidden"><label>Choose</label><select id="pm"><option>Orange</option><option>MTN</option></select><label>Phone</label><input id="ppn" placeholder="0770..."><label>Amount</label><input id="pa" type="number" placeholder="10"><button onclick="CF()" id="pf2">Confirm</button><p id="pm2"></p></div><div id="wh"></div></div></div><div id="po" class="hidden"><div class="box"><button class="s" onclick="HO()" style="width:auto">← Back</button><h3 style="text-align:center">Post Product</h3><div class="pb" onclick="document.getElementById('pf1').click()"><span id="ptx">Pic+</span><img id="pimg" style="display:none"></div><input type="file" id="pf1" onchange="RF(this)" style="display:none"><input id="ph" placeholder="Or paste photo link" oninput="PP()"><label>Name</label><input id="qn" placeholder="Product Name"><label>Email</label><input id="qe" placeholder="Email"><label>Phone</label><input id="qp" placeholder="Phone"><label>🔻 Location</label><select id="qc"><option>Liberia - Monrovia</option><option>Liberia - Gbarnga</option><option>Ghana - Accra</option><option>Nigeria - Lagos</option><option>Other</option></select><label>Phone</label><input id="qp2" placeholder="Second Phone"><label>Price ($)</label><input id="qpr" type="number" placeholder="100"><label>Category</label><select id="qcat"><option>Phones</option><option>Clothes</option><option>Shoes</option><option>Electronics</option><option>Food</option><option>Other</option></select><label>Description</label><textarea id="qd" placeholder="Describe..."></textarea><p id="qm"></p><button onclick="SP2()">Post</button></div></div></div>
-<script>
-var L1=false,CB2=null,PT="Deposit",R=0,V=0,B=0,MP=[],AP=[];
-function U(){document.getElementById("hr").innerText=R.toFixed(1);document.getElementById("pr").innerText=R.toFixed(1);document.getElementById("pv").innerText=V;document.getElementById("hb").innerText=B.toFixed(2);document.getElementById("wb").innerText=B.toFixed(2);document.getElementById("pb2").innerText=B.toFixed(2);document.getElementById("wn").innerText=(localStorage.mp_n||"User")+" ⭐ "+R.toFixed(1);}
-function T(){L1=!L1;document.getElementById("an").style.display=L1?"none":"block";document.getElementById("nl").style.display=L1?"none":"block";document.getElementById("am").innerText="";}
-function H(){var e=document.getElementById("ae").value,n=document.getElementById("an").value,p=document.getElementById("ap").value;if(!e||!p){document.getElementById("am").innerText="Add email + password";return;}if(!L1&&!n){document.getElementById("am").innerText="Add Name";return;}if(!L1){R=0;V=0;B=0;}localStorage.mp_n=n||e;localStorage.mp_e=e;document.getElementById("a").style.display="none";document.getElementById("h").style.display="block";document.getElementById("un").innerText=n||e;U();L();}
-function HP(){document.getElementById("pf").style.display="none";document.getElementById("h").style.display="block";}
-function SP(){document.getElementById("h").style.display="none";document.getElementById("pf").style.display="block";document.getElementById("pt").innerText="Profile";document.getElementById("pn").innerText=localStorage.mp_n||"User";document.getElementById("pe").innerText=localStorage.mp_e||"";document.getElementById("pi").innerText=MP.length;U();SI(MP);}
-function SSP(e,n){document.getElementById("h").style.display="none";document.getElementById("pf").style.display="block";document.getElementById("pt").innerText=n+"'s Profile";document.getElementById("pn").innerText=n;document.getElementById("pe").innerText=e;var m=AP.filter(x=>x.email==e);document.getElementById("pi").innerText=m.length;SI(m);}
-function SI(m){var d=document.getElementById("mi");if(!m.length){d.innerHTML="No items yet.";return;}d.innerHTML="";m.forEach(x=>{d.innerHTML+='<div class="product"><img src="'+x.photo+'"><div><b>'+x.name+'</b><div class="price">$'+x.price+'</div><div class="small">'+(x.desc||"")+'</div></div></div>';});}
-function CP(){var u=prompt("Paste pic URL");if(u)document.getElementById("pp").src=u;}
-function SW(){document.getElementById("h").style.display="none";document.getElementById("pf").style.display="none";document.getElementById("po").style.display="none";document.getElementById("w").style.display="block";U();LH();}
-function HW(){document.getElementById("w").style.display="none";document.getElementById("h").style.display="block";U();}
-function OP(t){PT=t;document.getElementById("pay").style.display="block";document.getElementById("pf2").innerText="Confirm "+t;}
-function CF(){var ph=document.getElementById("ppn").value,a=parseFloat(document.getElementById("pa").value),m=document.getElementById("pm").value;if(!ph||!a){document.getElementById("pm2").innerText="Add phone + amount";return;}if(PT=="Withdrawal"&&a>B){document.getElementById("pm2").innerText="Not enough balance";return;}B=PT=="Deposit"?B+a:B-a;var h=JSON.parse(localStorage.mp_h||"[]");h.unshift(PT+" - "+m+" - $"+a);localStorage.mp_h=JSON.stringify(h);U();LH();document.getElementById("pm2").innerText=PT+" $"+a+" via "+m+" sent! Dial "+(m=="Orange"?"*144#":"*156#");}
-function LH(){var h=[];try{h=JSON.parse(localStorage.mp_h||"[]");}catch(e){}document.getElementById("wh").innerHTML=h.length?h.map(x=>"<p class='small'>"+x+"</p>").join(""):"
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickMarket — Buy, Sell & Mobile Money</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --orange: #ff7900;
+      --mtn: #ffcc00;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #cbd5e1; display: flex; justify-content: center; min-height: 100vh; color: var(--text); }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .view { display: none; flex: 1; flex-direction: column; padding-bottom: 75px; }
+    .view.active { display: flex; }
+
+    .topbar {
+      background: var(--primary);
+      color: white;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar h1 { font-size: 1.15rem; font-weight: 700; }
+    .topbar-actions { display: flex; gap: 8px; align-items: center; }
+    .pill-btn {
+      background: rgba(255,255,255,0.18);
+      border: none;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pill-btn:hover { background: rgba(255,255,255,0.28); }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 12px 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      border: 1px solid var(--border);
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #fff; }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+    .btn-sm { padding: 8px 12px; font-size: 0.85rem; width: auto; }
+
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(160deg, var(--primary) 0%, #0f172a 100%);
+    }
+    .auth-card { background: white; border-radius: 18px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+    .auth-card h2 { font-size: 1.5rem; margin-bottom: 4px; color: var(--primary); }
+    .auth-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+
+    .search-bar { padding: 12px 16px 6px; background: white; border-bottom: 1px solid var(--border); }
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: #f1f5f9;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .cat-chip.active { background: var(--primary); color: white; }
+
+    .feed { padding: 12px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .product-card {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .product-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #e2e8f0;
+      display: block;
+    }
+    .product-body { padding: 14px; }
+    .product-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .product-title { font-size: 1.05rem; font-weight: 700; }
+    .product-price { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+    .product-meta { font-size: 0.8rem; color: var(--muted); margin: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .seller-link { color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: underline; }
+    .product-desc { font-size: 0.88rem; color: #334155; margin-bottom: 12px; line-height: 1.4; }
+    .product-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 10px; }
+
+    .balance-box {
+      background: linear-gradient(135deg, #0f172a, var(--primary));
+      color: white;
+      border-radius: 16px;
+      padding: 22px;
+      margin: 16px;
+      text-align: center;
+    }
+    .balance-box span { font-size: 0.85rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 1px; }
+    .balance-box h2 { font-size: 2.4rem; margin-top: 6px; }
+    .provider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .provider-btn {
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      background: white;
+    }
+    .provider-btn.selected-orange { border-color: var(--orange); background: #fff7ed; color: #c2410c; }
+    .provider-btn.selected-mtn { border-color: #eab308; background: #fefce8; color: #854d0e; }
+    .tx-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+
+    .profile-header {
+      background: white;
+      padding: 20px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-size: 1.6rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+    }
+    .rating-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    .pic-upload-box {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      background: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .pic-upload-box img { max-height: 150px; border-radius: 8px; margin-top: 8px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: white;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 20;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      cursor: pointer;
+      gap: 3px;
+      font-weight: 600;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-item span.icon { font-size: 1.25rem; }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div id="toast" class="toast"></div>
+
+  <!-- 1. SIGN UP PAGE -->
+  <section id="view-signup" class="view active" style="padding-bottom:0;">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <h2>Create Account</h2>
+        <p>Sign up to buy, sell, and pay with Orange Money or MTN MoMo.</p>
+        <form id="signup-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="su-name" placeholder="e.g. Korpo Kollie" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="su-email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="su-password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:6px;">SIGN UP</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HOMEPAGE -->
+  <section id="view-home" class="view">
+    <div class="topbar">
+      <h1>QuickMarket</h1>
+      <div class="topbar-actions">
+        <button class="pill-btn" onclick="openWallet()">💰 $<span id="top-balance">0.00</span></button>
+        <button class="pill-btn" onclick="switchView('post')">+ Post</button>
+        <button class="pill-btn" onclick="openMyProfile()">👤</button>
+      </div>
