@@ -60,7 +60,7 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
 <button class="profileBtn" onclick="alert('Profile will open here')">👤 Profile</button>
 </div>
 <input id="search" placeholder="Search products..." oninput="loadProducts()">
-<p style="margin:12px 0 4px 0">Hi, <b id="userName">User</b></p>
+<p style="margin:12px 0 4px 0">Hi, <b id="userName">User</b> <button onclick="logout()" style="width:auto;padding:4px 10px;font-size:12px;background:#999">Logout</button></p>
 <h3 style="margin:8px 0">Products</h3>
 <div id="list"></div>
 <hr class="line">
@@ -100,36 +100,17 @@ document.getElementById("authMsg").innerText="Account already exists! Tap Login 
 toggleAuth();
 return;
 }
-if((data.msg||data.message||"").toLowerCase().includes("confirm")||(data.msg||"").toLowerCase().includes("email")){
-document.getElementById("authMsg").style.color="green";
-document.getElementById("authMsg").innerText="Account created! Going to Homepage...";
-localStorage.setItem("mp_token","local");
-localStorage.setItem("mp_name",name||email);
-localStorage.setItem("mp_email",email);
-setTimeout(()=>showHome(name||email),500);
-return;
-}
 document.getElementById("authMsg").innerText=data.msg||data.message||"Error - try new email";
 return;
 }
-if(!isLogin){
+localStorage.setItem("mp_token",data.access_token||"local");
+localStorage.setItem("mp_name",name||email);
+localStorage.setItem("mp_email",email);
 document.getElementById("authMsg").style.color="green";
-document.getElementById("authMsg").innerText="Account created! Going to Homepage...";
-localStorage.setItem("mp_token",data.access_token||"local");
-localStorage.setItem("mp_name",name||email);
-localStorage.setItem("mp_email",email);
+document.getElementById("authMsg").innerText="Success! Going to Homepage...";
 setTimeout(()=>showHome(name||email),500);
-return;
-}
-localStorage.setItem("mp_token",data.access_token||"local");
-localStorage.setItem("mp_name",name||email);
-localStorage.setItem("mp_email",email);
-showHome(name||email);
 }catch(e){
-localStorage.setItem("mp_token","local");
-localStorage.setItem("mp_name",name||email);
-localStorage.setItem("mp_email",email);
-showHome(name||email);
+document.getElementById("authMsg").innerText="Network error - check internet";
 }
 }
 function showHome(name){
@@ -138,7 +119,7 @@ document.getElementById("homeBox").classList.remove("hidden");
 document.getElementById("userName").innerText=name;
 loadProducts();
 }
-if(localStorage.getItem("mp_token")){showHome(localStorage.getItem("mp_name")||"User");}
+function logout(){localStorage.removeItem("mp_token");location.reload();}
 async function loadProducts(){
 try{
 let res=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
