@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -29,6 +29,9 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
 .buyBtn{background:#ff8c00;color:white;padding:8px 12px;border-radius:20px;border:none;font-weight:bold;font-size:13px;width:auto;margin:0}
 .waBtn{background:#25D366;color:white;padding:8px 12px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold}
 .btnRow{display:flex;gap:6px;margin-top:6px}
+.sellerRow{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.sellerPic{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#ddd}
+.profilePic{width:90px;height:90px;border-radius:50%;object-fit:cover;background:#eee;display:block;margin:0 auto}
 </style>
 </head>
 <body>
@@ -60,7 +63,7 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
 <option value="Food">🍔 Food</option>
 <option value="Other">📦 Other</option>
 </select>
-<button class="profileBtn" onclick="alert('Profile will open here')">👤 Profile</button>
+<button class="profileBtn" onclick="showProfile()">👤 Profile</button>
 </div>
 <input id="search" placeholder="Search products..." oninput="loadProducts()">
 <p style="margin:12px 0 4px 0">Hi, <b id="userName">User</b> <button onclick="logout()" style="width:auto;padding:4px 10px;font-size:12px;background:#999">Logout</button></p>
@@ -79,11 +82,25 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
 <button class="secondary" onclick="closeBuy()">Cancel</button>
 </div>
 </div>
+<div id="profileBox" class="hidden">
+<div class="box" style="text-align:center">
+<button class="secondary" onclick="hideProfile()" style="width:auto;float:left">← Back</button>
+<h3 style="margin:10px 0">Profile page</h3>
+<img id="profilePic" class="profilePic" src="https://via.placeholder.com/90">
+<button onclick="changePic()" style="width:auto;padding:8px 14px;font-size:13px">Pic+</button>
+<p><b>Name:</b> <span id="pName">User</span><br><b>Email:</b> <span id="pEmail"></span><br><b>Rating:</b> ⭐⭐⭐⭐⭐ 4.8 (12 reviews)</p>
+<p><b>Items:</b> <span id="pItems">0</span></p>
+<hr class="line">
+<h4>All items sold</h4>
+<div id="myItems"></div>
+<button class="secondary" onclick="hideProfile()">Close Profile</button>
+</div>
+</div>
 </div>
 <script>
 const SUPABASE_URL="https://vsjvjteqwbddeqqnzecj.supabase.co";
 const SUPABASE_KEY="sb_publishable_rWeKKm9yH2hz2vwp4wmM1g_326Omh01";
-let isLogin=false;let currentBuy=null;
+let isLogin=false;let currentBuy=null;let allProducts=[];
 function toggleAuth(){
 isLogin=!isLogin;
 document.getElementById("authName").style.display=isLogin?"none":"block";
@@ -101,21 +118,36 @@ document.getElementById("authMsg").innerText="Success! Going to Homepage...";
 localStorage.setItem("mp_token","local");
 localStorage.setItem("mp_name",name||email);
 localStorage.setItem("mp_email",email);
-// Try Supabase in background, but DON'T wait for it
-fetch(SUPABASE_URL+"/auth/v1/signup",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:email,password:pass,data:{name:name}})}).catch(()=>{});
 showHome(name||email);
 }
 function showHome(name){
 document.getElementById("authBox").classList.add("hidden");
 document.getElementById("homeBox").classList.remove("hidden");
+document.getElementById("profileBox").classList.add("hidden");
 document.getElementById("userName").innerText=name;
 loadProducts();
 }
 function logout(){localStorage.removeItem("mp_token");location.reload();}
+function showProfile(){
+document.getElementById("homeBox").classList.add("hidden");
+document.getElementById("profileBox").classList.remove("hidden");
+document.getElementById("pName").innerText=localStorage.getItem("mp_name")||"User";
+document.getElementById("pEmail").innerText=localStorage.getItem("mp_email")||"";
+let pic=localStorage.getItem("mp_pic");if(pic)document.getElementById("profilePic").src=pic;
+let myEmail=localStorage.getItem("mp_email");
+let mine=allProducts.filter(p=>p.email===myEmail);
+document.getElementById("pItems").innerText=mine.length;
+let div=document.getElementById("myItems");
+if(mine.length===0){div.innerHTML='<p>No items sold yet.</p>';return;}
+div.innerHTML="";
+mine.forEach(p=>{div.innerHTML+='<div class="product"><img src="'+(p.photo||"https://via.placeholder.com/60")+'"><div style="flex:1"><b>'+p.name+'</b><div class="price">$'+p.price+'</div><div class="small">Sold</div></div></div>';});
+}
+function hideProfile(){document.getElementById("profileBox").classList.add("hidden");document.getElementById("homeBox").classList.remove("hidden");}
+function changePic(){let url=prompt("Paste your Profile Pic URL:");if(url){localStorage.setItem("mp_pic",url);document.getElementById("profilePic").src=url;}}
 async function loadProducts(){
 try{
 let res=await fetch(SUPABASE_URL+"/rest/v1/products?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
-let data=await res.json();
+let data=await res.json();allProducts=data||[];
 let list=document.getElementById("list");
 let cat=document.getElementById("catFilter").value;
 let s=document.getElementById("search").value.toLowerCase();
@@ -126,22 +158,6 @@ if(cat!=="All"&&p.category!==cat) return;
 if(s&&!p.name.toLowerCase().includes(s)) return;
 let img=p.photo||"https://via.placeholder.com/60";
 let phone=String(p.phone||"").replace(/[^0-9]/g,'');
-list.innerHTML+='<div class="product"><img src="'+img+'"><div style="flex:1"><b>'+p.name+'</b><div class="small">'+(p.category||"Other")+' • '+p.country+' • '+p.phone+'</div><div class="price">$'+p.price+'</div><div class="btnRow"><a class="waBtn" href="https://wa.me/'+phone+'">WhatsApp</a><button class="buyBtn" onclick="openBuy(\''+p.name.replace(/'/g,'')+'\','+p.price+')">🛒 Buy</button></div></div></div>';
-});
-}catch(e){document.getElementById("list").innerHTML='<p style="text-align:center">No products yet.</p>';}
-}
-function openBuy(name,price){
-currentBuy={name:name,price:price};
-document.getElementById("buyBox").classList.remove("hidden");
-document.getElementById("buyTitle").innerText="Buy "+name;
-document.getElementById("buyPrice").innerText=price;
-document.getElementById("buyTotal").innerText=(price+1).toFixed(2);
-}
-function closeBuy(){document.getElementById("buyBox").classList.add("hidden");}
-function confirmBuy(){
-alert("You bought "+currentBuy.name+" for $"+currentBuy.price+" + $1 delivery = $"+(currentBuy.price+1).toFixed(2));
-document.getElementById("buyBox").classList.add("hidden");
-}
-</script>
-</body>
-</html>
+let sellerName=p.email? p.email.split("@")[0] : "Seller";
+let sellerPic="https://via.placeholder.com/28";
+list.innerHTML+='<div class="product"><img src="'+img+'"><div style="flex:1"><div class="sellerRow"><img class="sellerPic" src="'+sellerPic+'"><span class="small"><b>'+sellerName+'</b> ⭐ 4.8</span></div><b>'+p.name+'</b><div class="small">'+(p.category||"Other")+' • '+p.country+' • '+p.phone+'</div><div class="price">$'+p.price+'</div><div class="btnRow"><a class="
