@@ -168,34 +168,3 @@ button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
 </div>
 </div>
 </div>
-<script>
-const SUPABASE_URL="https://vsjvjteqwbddeqqnzecj.supabase.co";
-const SUPABASE_KEY="sb_publishable_rWeKKm9yH2hz2vwp4wmM1g_326Omh01";
-let isLogin=false;let currentBuy=null;let allProducts=[];let payType="Deposit";
-function getRating(){return parseFloat(localStorage.getItem("mp_rating")||"0");}
-function getReviews(){return parseInt(localStorage.getItem("mp_reviews")||"0");}
-function getBalance(){return parseFloat(localStorage.getItem("mp_balance")||"0");}
-function addRating(){let r=getRating()+0.1;if(r>5)r=5;localStorage.setItem("mp_rating",r.toFixed(1));localStorage.setItem("mp_reviews",getReviews()+1);updateAllUI();return r.toFixed(1);}
-function updateAllUI(){document.getElementById("homeRating").innerText=getRating().toFixed(1);document.getElementById("pRating").innerText=getRating().toFixed(1);document.getElementById("pReviews").innerText=getReviews();document.getElementById("walletRating").innerText=getRating().toFixed(1);document.getElementById("homeBalance").innerText=getBalance().toFixed(2);document.getElementById("walletBalance").innerText=getBalance().toFixed(2);document.getElementById("pBalance").innerText=getBalance().toFixed(2);}
-function toggleAuth(){isLogin=!isLogin;document.getElementById("authName").style.display=isLogin?"none":"block";document.getElementById("nameLabel").style.display=isLogin?"none":"block";document.getElementById("authBtn").innerText=isLogin?"LOGIN":"SIGN UP";document.getElementById("toggleBtn").innerText=isLogin?"Need account? Sign Up":"Already have account? Login";}
-function handleAuth(){
-let email=document.getElementById("authEmail").value.trim();
-let pass=document.getElementById("authPass").value;
-let name=document.getElementById("authName").value.trim();
-if(!email||!pass){document.getElementById("authMsg").style.color="red";document.getElementById("authMsg").innerText="Add email and password";return;}
-if(!isLogin && !name){document.getElementById("authMsg").style.color="red";document.getElementById("authMsg").innerText="Add your Name";return;}
-if(!isLogin){localStorage.setItem("mp_rating","0.0");localStorage.setItem("mp_reviews","0");if(!localStorage.getItem("mp_balance"))localStorage.setItem("mp_balance","0");}
-document.getElementById("authMsg").style.color="green";
-document.getElementById("authMsg").innerText="Success! Going to Homepage...";
-localStorage.setItem("mp_token","local");localStorage.setItem("mp_name",name||email);localStorage.setItem("mp_email",email);
-showHome(name||email);
-}
-function showHome(name){document.getElementById("authBox").classList.add("hidden");document.getElementById("homeBox").classList.remove("hidden");document.getElementById("profileBox").classList.add("hidden");document.getElementById("walletBox").classList.add("hidden");document.getElementById("postBox").classList.add("hidden");document.getElementById("userName").innerText=name;updateAllUI();loadProducts();}
-function logout(){localStorage.removeItem("mp_token");location.reload();}
-function showProfile(){document.getElementById("homeBox").classList.add("hidden");document.getElementById("walletBox").classList.add("hidden");document.getElementById("postBox").classList.add("hidden");document.getElementById("profileBox").classList.remove("hidden");document.getElementById("profileTitle").innerText="Profile page";document.getElementById("picBtn").style.display="inline-block";document.getElementById("pName").innerText=localStorage.getItem("mp_name")||"User";document.getElementById("pEmail").innerText=localStorage.getItem("mp_email")||"";updateAllUI();let pic=localStorage.getItem("mp_pic");if(pic)document.getElementById("profilePic").src=pic;else document.getElementById("profilePic").src="https://via.placeholder.com/90";let myEmail=localStorage.getItem("mp_email");let mine=allProducts.filter(p=>p.email===myEmail);document.getElementById("pItems").innerText=mine.length;showItems(mine);}
-function showSellerProfile(sellerEmail,sellerName){document.getElementById("homeBox").classList.add("hidden");document.getElementById("profileBox").classList.remove("hidden");document.getElementById("profileTitle").innerText=sellerName+"'s Profile";document.getElementById("picBtn").style.display="none";document.getElementById("pName").innerText=sellerName;document.getElementById("pEmail").innerText=sellerEmail||"";document.getElementById("profilePic").src="https://via.placeholder.com/90";let isMe=sellerEmail===localStorage.getItem("mp_email");document.getElementById("pRating").innerText=isMe?getRating().toFixed(1):"0.0";document.getElementById("pReviews").innerText=isMe?getReviews():"0";document.getElementById("pBalance").innerText=isMe?getBalance().toFixed(2):"0.00";let mine=allProducts.filter(p=>p.email===sellerEmail);document.getElementById("pItems").innerText=mine.length;showItems(mine);}
-function showItems(mine){let div=document.getElementById("myItems");if(mine.length===0){div.innerHTML='<p>No items sold yet.</p>';return;}div.innerHTML="";mine.forEach(p=>{div.innerHTML+='<div class="product"><img src="'+(p.photo||"https://via.placeholder.com/60")+'"><div style="flex:1"><b>'+p.name+'</b><div class="price">$'+p.price+'</div><div class="small">'+(p.desc||"")+'</div></div></div>';});}
-function hideProfile(){document.getElementById("profileBox").classList.add("hidden");document.getElementById("homeBox").classList.remove("hidden");}
-function changePic(){let url=prompt("Paste your Profile Pic URL:");if(url){localStorage.setItem("mp_pic",url);document.getElementById("profilePic").src=url;}}
-function showWallet(){document.getElementById("homeBox").classList.add("hidden");document.getElementById("profileBox").classList.add("hidden");document.getElementById("postBox").classList.add("hidden");document.getElementById("walletBox").classList.remove("hidden");document.getElementById("walletName").innerText=localStorage.getItem("mp_name")||"User";updateAllUI();loadHistory();}
-function hideWallet(){document.getElementById("walletBox").classList.add("hidden");document
