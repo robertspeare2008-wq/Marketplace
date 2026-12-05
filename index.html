@@ -1,84 +1,333 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marketplace</title><link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff8c00">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" href="icon-192.png">
-<style>
-*{box-sizing:border-box}body{font-family:Arial;background:#f0f2f5;margin:0}
-.header{background:#0a7a42;color:white;padding:20px;text-align:center}
-.container{max-width:520px;margin:auto;padding:12px}
-.box{background:white;padding:14px;border-radius:14px;margin-bottom:10px}
-label{display:block;margin-top:8px;font-weight:bold}
-input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:12px}
-button{width:100%;padding:13px;background:#0a7a42;color:white;border:none;border-radius:12px;font-weight:bold;margin-top:8px}
-button.secondary{background:white;color:#0a7a42;border:1px solid #0a7a42}
-.row{display:flex;gap:10px}.row select{flex:1}
-.profileBtn{width:auto;background:white;color:#0a7a42;border:1px solid #0a7a42;padding:13px}
-.bottomRow{display:flex;gap:10px}.bottomRow button{flex:1}
-.product{background:white;padding:12px;border-radius:12px;margin-bottom:10px;display:flex;gap:10px}
-.product img{width:60px;height:60px;object-fit:cover;border-radius:10px}
-.price{color:#0a7a42;font-weight:bold}.small{color:#666;font-size:12px}
-.hidden{display:none!important}
-.buyBtn{background:#ff8c00;color:white;padding:8px 12px;border-radius:20px;border:none;width:auto;margin:0}
-.waBtn{background:#25D366;color:white;padding:8px 12px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold}
-.sellerRow{display:flex;gap:6px;cursor:pointer;background:#f9f9f9;padding:4px;border-radius:20px}
-.profilePic{width:90px;height:90px;border-radius:50%;display:block;margin:auto}
-.walletCard{background:#0a7a42;color:white;padding:20px;border-radius:16px;text-align:center}
-.postPicBox{width:110px;height:110px;border-radius:16px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;cursor:pointer;margin:auto;overflow:hidden}
-.postPicBox img{width:100%;height:100%;object-fit:cover}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARKETPLACE</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #e2e8f0; display: flex; justify-content: center; min-height: 100vh; color: #0f172a; }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .screen { display: none; flex: 1; flex-direction: column; padding-bottom: 72px; }
+    .screen.active { display: flex; }
+
+    /* Compact Sign Up Card (Not full vertical stretch) */
+    #screen-signup.active {
+      justify-content: center;
+      align-items: center;
+      background: #f1f5f9;
+      padding: 20px;
+    }
+    .signup-box {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+    .signup-box h2 { font-size: 1.25rem; margin-bottom: 14px; text-align: center; color: #0f766e; }
+    .signup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+    /* Inputs & Buttons */
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #f8fafc;
+    }
+    .btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .btn-sm { width: auto; padding: 6px 12px; font-size: 0.82rem; }
+    .btn-outline { background: #ffffff; color: #0f766e; border: 1.5px solid #0f766e; }
+
+    /* Top Header */
+    .header {
+      padding: 14px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-title { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; color: #0f172a; margin-bottom: 10px; }
+    .header-subrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .cat-select {
+      width: auto;
+      padding: 6px 10px;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .profile-link {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #0f766e;
+      cursor: pointer;
+      background: #f0fdfa;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid #99f6e4;
+    }
+
+    /* Products Section */
+    .section-heading {
+      padding: 12px 16px 6px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border-bottom: 2px solid #0f172a;
+      display: inline-block;
+      margin: 0 16px 12px;
+    }
+    .product-list { padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
+    .product-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    /* Product + Seller Profile Beside It */
+    .product-main-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .product-photo {
+      width: 95px;
+      height: 95px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+    .product-info { flex: 1; min-width: 0; }
+    .product-title { font-weight: 700; font-size: 0.98rem; }
+    .product-price { font-weight: 800; color: #0f766e; font-size: 1rem; margin: 2px 0; }
+    .product-meta { font-size: 0.78rem; color: #64748b; }
+
+    /* Seller Badge Beside Product */
+    .seller-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 74px;
+      flex-shrink: 0;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .seller-mini-pic {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .seller-mini-pic img { width: 100%; height: 100%; object-fit: cover; }
+    .seller-mini-name { font-size: 0.72rem; font-weight: 700; color: #0f766e; word-break: break-word; }
+
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.8rem;
+      color: #475569;
+    }
+
+    /* Bottom Bar (Wallet. and +Post) */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      display: none;
+      justify-content: space-around;
+      padding: 14px 16px;
+      z-index: 20;
+    }
+    .bottom-action {
+      background: none;
+      border: none;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      padding: 4px 16px;
+    }
+    .bottom-action:hover { color: #0f766e; }
+
+    /* Profile Page */
+    .profile-box { padding: 18px 16px; border-bottom: 1px solid #e2e8f0; }
+    .pic-circle {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #0f766e;
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 10px;
+      border: 2px dashed #94a3b8;
+    }
+    .pic-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .stats-row { display: flex; gap: 16px; margin-top: 12px; font-weight: 700; font-size: 0.9rem; }
+
+    /* Wallet Page */
+    .wallet-card {
+      margin: 16px;
+      padding: 20px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .wallet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px 14px; }
+    .provider-box {
+      margin: 0 16px;
+      padding: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+      display: none;
+    }
+    .provider-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 14px; }
+    .prov-btn {
+      padding: 12px 8px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .prov-btn.active-orange { border-color: #f97316; background: #fff7ed; color: #c2410c; }
+    .prov-btn.active-mtn { border-color: #eab308; background: #fefce8; color: #854d0e; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 999;
+      display: none;
+    }
+  </style>
 </head>
 <body>
-<div class="header"><h1>MARKETPLACE</h1><p>Buy & Sell - No Scams</p></div>
-<div class="container">
-<div id="authBox" class="box">
-<h2 style="text-align:center">MARKETPLACE</h2>
-<label>Name</label><input id="authName" placeholder="Name">
-<label>Email</label><input id="authEmail" placeholder="Email">
-<label>Password</label><input id="authPass" type="password" placeholder="Password">
-<button onclick="handleAuth()" id="authBtn">SIGN UP</button>
-<button class="secondary" onclick="toggleAuth()" id="toggleBtn">Already have account? Login</button>
-<p id="authMsg" style="text-align:center;color:green"></p>
-</div>
-<div id="homeBox" class="hidden">
-<div class="box">
-<div class="row"><select id="catFilter" onchange="loadProducts()"><option value="All">Categories</option><option value="All">All</option><option>Phones</option><option>Clothes</option><option>Shoes</option><option>Electronics</option><option>Food</option><option>Other</option></select><button class="profileBtn" onclick="showProfile()">Profile</button></div>
-<input id="search" placeholder="Search..." oninput="loadProducts()">
-<p>Hi <b id="userName">User</b> | <span id="homeRating">0.0</span></p>
-<div id="list"></div>
-<div class="bottomRow"><button onclick="showPost()">+ Post</button></div>
-</div>
-</div>
-<div id="profileBox" class="hidden"><div class="box" style="text-align:center"><button class="secondary" onclick="hideProfile()" style="width:auto;float:left">Back</button><h3 id="profileTitle">Profile</h3><img id="profilePic" class="profilePic" src="https://via.placeholder.com/90"><button id="picBtn" onclick="changePic()" style="width:auto">Pic+</button><p><b id="pName">User</b><br><span id="pEmail"></span><br>Rating <span id="pRating">0.0</span> (<span id="pReviews">0</span>)<br>Items <span id="pItems">0</span></p><button onclick="showPost()">+ Post</button><div id="myItems"></div><button class="secondary" onclick="hideProfile()">Close</button></div></div>
-<div id="postBox" class="hidden"><div class="box"><button class="secondary" onclick="hidePost()" style="width:auto">Back</button><h3 style="text-align:center">Post Product</h3><div class="postPicBox" onclick="document.getElementById('postFile').click()"><span id="postPicText">Pic+</span><img id="postPicImg" style="display:none"></div><input type="file" id="postFile" onchange="readPostFile(this)" style="display:none"><input id="postPhoto" placeholder="Or paste photo link" oninput="previewPostPhoto()"><label>Name</label><input id="postName" placeholder="Product Name"><label>Email</label><input id="postEmail" placeholder="Email"><label>Phone</label><input id="postPhone" placeholder="Phone"><label>Location</label><select id="postCountry"><option>Liberia - Monrovia</option><option>Liberia - select><label>Phone</label><input id="postPhone2" placeholder="Second Phone"><label>Price</label><input id="postPrice" type="number" placeholder="100"><label>Category</label><select id="postCat"><option>Phones</option><option>Clothes</option><option>Shoes</option><option>Electronics</option><option>Food</option><option>Other</option></select><label>Description</label><textarea id="postDesc" placeholder="Describe..."></textarea><p id="postMsg"></p><button onclick="submitPost()">Post</button></div></div>
-</div>
-<script>
-var isLogin=false,currentBuy=null,allProducts=[],payType="Deposit",R=0,REV=0,BAL=0,myPosts=[];
-function updateUI(){document.getElementById("homeRating").innerText=R.toFixed(1);document.getElementById("pRating").innerText=R.toFixed(1);document.getElementById("pReviews").innerText=REV;document.getElementById("walletRating").innerText=R.toFixed(1);document.getElementById("homeBalance").innerText=BAL.toFixed(2);document.getElementById("walletBalance").innerText=BAL.toFixed(2);document.getElementById("pBalance").innerText=BAL.toFixed(2);}
-function addRating(){R=Math.min(5,R+0.1);REV++;updateUI();return R.toFixed(1);}
-function toggleAuth(){isLogin=!isLogin;document.getElementById("authBtn").innerText=isLogin?"LOGIN":"SIGN UP";document.getElementById("toggleBtn").innerText=isLogin?"Need account? Sign Up":"Already have account? Login";}
-function handleAuth(){var e=document.getElementById("authEmail").value,n=document.getElementById("authName").value,p=document.getElementById("authPass").value;if(!e||!p){document.getElementById("authMsg").innerText="Add email + password";return;}if(!isLogin&&!n){document.getElementById("authMsg").innerText="Add Name";return;}if(!isLogin){R=0;REV=0;BAL=0;}localStorage.mp_n=n||e;localStorage.mp_e=document.getElementById("authBox").classList.add("hidden");
-document.getElementById("homeBox").classList.remove("hidden");;document.getElementById("userName").innerText=n||e;updateUI();loadProducts();}
-function showProfile(){document.getElementById("homeBox").style.display="none";document.getElementById("profileBox").style.display="block";document.getElementById("pName").innerText=localStorage.mp_n||"User";document.getElementById("pEmail").innerText=localStorage.mp_e||"";document.getElementById("pItems").innerText=myPosts.length;updateUI();showItems(myPosts);}
-function showSellerProfile(em,nm){document.getElementById("homeBox").style.display="none";document.getElementById("profileBox").style.display="block";document.getElementById("profileTitle").innerText=nm+"'s Profile";document.getElementById("pName").innerText=nm;document.getElementById("pEmail").innerText=em;var m=allProducts.filter(function(x){return x.email===em});document.getElementById("pItems").innerText=m.length;showItems(m);}
-function showItems(m){var d=document.getElementById("myItems");if(!m.length){d.innerHTML="No items yet.";return;}d.innerHTML="";m.forEach(function(p){d.innerHTML+='<div class="product"><img src="'+p.photo+'"><div><b>'+p.name+'</b><div class="price">$'+p.price+'</div></div></div>';});}
-function hideProfile(){document.getElementById("profileBox").style.display="none";document.getElementById("homeBox").style.display="block";}
-function changePic(){var u=prompt("Paste pic URL");if(u)document.getElementById("profilePic").src=u;}
-function showWallet(){document.getElementById("homeBox").style.display="none";document.getElementById("profileBox").style.display="none";document.getElementById("postBox").style.display="none";document.getElementById("walletBox").style.display="block";document.getElementById("walletName").innerText=localStorage.mp_n||"User";updateUI();}
-function hideWallet(){document.getElementById("walletBox").style.display="none";document.getElementById("homeBox").style.display="block";}
-function openPay(t){payType=t;document.getElementById("payBox").style.display="block";document.getElementById("payBtn").innerText="Confirm "+t;}
-function confirmPay(){var ph=document.getElementById("payPhone").value,a=parseFloat(document.getElementById("payAmount").value),m=document.getElementById("payMethod").value;if(!ph||!a){document.getElementById("payMsg").innerText="Add phone + amount";return;}if(payType==="Withdrawal"&&a>BAL){document.getElementById("payMsg").innerText="Not enough";return;}BAL=payType==="Deposit"?BAL+a:BAL-a;updateUI();document.getElementById("payMsg").innerText=payType+" $"+a+" via "+m+" sent! Dial "+(m==="Orange"?"*144#":"*156#");}
-function showPost(){document.getElementById("homeBox").style.display="none";document.getElementById("profileBox").style.display="none";document.getElementById("postBox").style.display="block";document.getElementById("postEmail").value=localStorage.mp_e||"";}
-function hidePost(){document.getElementById("postBox").style.display="none";document.getElementById("homeBox").style.display="block";}
-function readPostFile(i){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){document.getElementById("postPhoto").value=e.target.result;document.getElementById("postPicImg").src=e.target.result;document.getElementById("postPicImg").style.display="block";document.getElementById("postPicText").style.display="none";};r.readAsDataURL(f);}
-function previewPostPhoto(){var u=document.getElementById("postPhoto").value;if(u){document.getElementById("postPicImg").src=u;document.getElementById("postPicImg").style.display="block";document.getElementById("postPicText").style.display="none";}}
-function submitPost(){var n=document.getElementById("postName").value,e=document.getElementById("postEmail").value,ph=document.getElementById("postPhone").value,pr=parseFloat(document.getElementById("postPrice").value);if(!n||!pr||!ph){document.getElementById("postMsg").innerText="Add Name, Price, Phone";return;}var np={name:n,price:pr,phone:ph,country:document.getElementById("postCountry").value,category:document.getElementById("postCat").value,photo:document.getElementById("postPhoto").value||"https://via.placeholder.com/60",email:e,desc:document.getElementById("postDesc").value};myPosts.unshift(np);allProducts.unshift(np);var nr=addRating();document.getElementById("postMsg").innerText="Posted! Rating "+nr;setTimeout(function(){hidePost();loadProducts();},600);}
-function loadProducts(){var list=document.getElementById("list"),c=document.getElementById("catFilter").value,s=document.getElementById("search").value.toLowerCase();if(!allProducts.length){list.innerHTML="No products yet. Tap + Post!";return;}list.innerHTML="";allProducts.forEach(function(p){if(c!=="All"&&p.category!==c)return;if(s&&p.name.toLowerCase().indexOf(s)<0)return;var sn=p.email?p.email.split("@")[0]:"Seller";var phone=String(p.phone||"").replace(/[^0-9]/g,"");list.innerHTML+='<div class="product"><img src="'+p.photo+'"><div style="flex:1"><div class="sellerRow" onclick="showSellerProfile(\''+p.email+'\',\''+sn+'\')"><b>'+sn+'</b> View Profile</div><b>'+p.name+'</b><div class="small">'+p.category+' - '+p.country+' - '+p.phone+'</div><div class="small">'+(p.desc||"")+'</div><div class="price">$'+p.price+'</div><div style="display:flex;gap:6px;margin-top:6px"><a class="waBtn" href="https://wa.me/'+phone+'">WhatsApp</a><a class="waBtn" style="background:#0a7a42" href="tel:'+phone+'">Call</a></div></div></div>';});}
-</script>
-</body>
-</html>
+
+<div class="app">
+  <div id="toast" class="toast"></div>
+
+  <!-- 1. COMPACT SIGN UP PAGE -->
+  <div id="screen-signup" class="screen active">
+    <div class="signup-box">
+      <h2>MARKETPLACE — Sign Up</h2>
+      <div class="signup-row">
+        <div>
+          <label>Name</label>
+          <input type="text" id="su-name" placeholder="Your Name" />
+        </div>
+        <div>
+          <label>Email</label>
+          <input type="email" id="su-email" placeholder="you@email.com" />
+        </div>
+      </div>
+      <div style="margin-bottom: 14px;">
+        <label>Password</label>
+        <input type="password" id="su-pass" placeholder="••••••••" />
+      </div>
+      <button type="button" class="btn" onclick="handleSignUp()">SIGN UP</button>
+    </div>
+  </div>
+
+  <!-- 2. HOMEPAGE -->
+  <div id="screen-home" class="screen">
+    <div class="header">
+      <div class="header-title">MARKETPLACE</div>
+      <div class="header-subrow">
+        <select id="cat-filter" class="cat-select" onchange="renderProducts()">
+          <option value="All">Categories 🔻</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Home">Home</option>
+          <option value="Vehicles">Vehicles</option>
+          <option value="Other">Other</option>
+        </select>
+        <input type="text" id="search-box" placeholder="Search..." oninput="renderProducts()" style="padding:6px 10px; font-size:0.85rem;" />
+        <div class="profile-link" onclick="openOwnProfile()">Profile</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-heading">Products</div>
+    </div>
+    <div id="product-list" class="product-list"></div>
+  </div>
+
+  <!-- 3. PROFILE PAGE -->
+  <div id="screen-profile" class="screen">
+    <div class="header">
+      <div class="header-subrow">
+        <button type="button" class="btn btn-sm btn-outline" onclick="goHome()">← Back</button>
+        <strong id="profile-header-label">Profile page</strong>
+        <span style="width:50px;"></span>
+      </div>
+    </div>
+
+    <div class="profile-box">
+      <div class="pic-circle" onclick="triggerProfilePicUpload()" title="Tap to add/change Pic+">
+        <span id="prof-pic-content">Pic+</span>
+      </div>
