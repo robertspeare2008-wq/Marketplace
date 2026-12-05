@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MARKETPLACE</title>
+  <title>MARKETPLACE - Buy & Sell - No Scams</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #e2e8f0; display: flex; justify-content: center; min-height: 100vh; color: #0f172a; }
+    body { background: #e5e7eb; display: flex; justify-content: center; min-height: 100vh; color: #111827; }
 
     .app {
       width: 100%;
       max-width: 440px;
-      background: #ffffff;
+      background: #f3f4f6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -19,139 +19,175 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.12);
     }
 
-    .screen { display: none; flex: 1; flex-direction: column; padding-bottom: 72px; }
+    .screen { display: none; flex: 1; flex-direction: column; padding-bottom: 74px; }
     .screen.active { display: flex; }
 
-    /* Compact Sign Up Card (Not full vertical stretch) */
-    #screen-signup.active {
-      justify-content: center;
-      align-items: center;
-      background: #f1f5f9;
-      padding: 20px;
-    }
-    .signup-box {
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-    }
-    .signup-box h2 { font-size: 1.25rem; margin-bottom: 14px; text-align: center; color: #0f766e; }
-    .signup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-
-    /* Inputs & Buttons */
-    label { display: block; font-size: 0.78rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      background: #f8fafc;
-    }
-    .btn {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 8px;
-      background: #0f766e;
+    /* AUTH SCREEN (MATCHING SCREENSHOT) */
+    #screen-auth { padding-bottom: 24px; background: #f3f4f6; }
+    .auth-banner {
+      background: #0d7a3e;
       color: #ffffff;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
+      text-align: center;
+      padding: 44px 20px 52px;
     }
-    .btn-sm { width: auto; padding: 6px 12px; font-size: 0.82rem; }
-    .btn-outline { background: #ffffff; color: #0f766e; border: 1.5px solid #0f766e; }
+    .auth-banner h1 { font-size: 2rem; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .auth-banner p { font-size: 1.05rem; opacity: 0.95; }
 
-    /* Top Header */
-    .header {
-      padding: 14px 16px;
-      border-bottom: 1px solid #e2e8f0;
+    .auth-card {
       background: #ffffff;
+      margin: -24px 16px 0;
+      border-radius: 18px;
+      padding: 26px 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .auth-card h2 {
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: #111827;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; color: #111827; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #f9fafb;
+      color: #111827;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: #0d7a3e;
+      background: #ffffff;
+    }
+
+    .btn-green {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #0d7a3e;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .btn-green:active { opacity: 0.9; }
+
+    .btn-outline-green {
+      width: 100%;
+      padding: 13px;
+      border: 1.5px solid #0d7a3e;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #0d7a3e;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    /* TOP HEADER */
+    .topbar {
+      background: #0d7a3e;
+      color: #ffffff;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 10;
     }
-    .header-title { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; color: #0f172a; margin-bottom: 10px; }
-    .header-subrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .cat-select {
-      width: auto;
-      padding: 6px 10px;
-      font-weight: 700;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #f8fafc;
-      color: #0f172a;
-    }
-    .profile-link {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: #0f766e;
-      cursor: pointer;
-      background: #f0fdfa;
-      padding: 6px 12px;
+    .topbar-row { display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { font-size: 1.15rem; font-weight: 800; }
+    .profile-pill {
+      background: #ffffff;
+      color: #0d7a3e;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 14px;
       border-radius: 20px;
-      border: 1px solid #99f6e4;
+      border: none;
+      cursor: pointer;
     }
 
-    /* Products Section */
-    .section-heading {
-      padding: 12px 16px 6px;
-      font-weight: 800;
-      font-size: 0.95rem;
-      border-bottom: 2px solid #0f172a;
-      display: inline-block;
-      margin: 0 16px 12px;
+    .filter-bar {
+      background: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid #e5e7eb;
     }
-    .product-list { padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
-    .product-card {
-      border: 1px solid #e2e8f0;
+    .filter-bar select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-weight: 700;
+      background: #f9fafb;
+    }
+    .filter-bar input {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+    }
+
+    /* PRODUCTS */
+    .section-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 14px 16px 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #0d7a3e;
+      display: inline-block;
+    }
+    .feed { padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: #ffffff;
       border-radius: 12px;
       padding: 12px;
-      background: #ffffff;
+      border: 1px solid #e5e7eb;
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-    /* Product + Seller Profile Beside It */
-    .product-main-row {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-    .product-photo {
-      width: 95px;
-      height: 95px;
+    .card-row { display: flex; gap: 10px; align-items: flex-start; }
+    .prod-img {
+      width: 90px;
+      height: 90px;
       border-radius: 8px;
       object-fit: cover;
-      background: #e2e8f0;
+      background: #e5e7eb;
       flex-shrink: 0;
     }
-    .product-info { flex: 1; min-width: 0; }
-    .product-title { font-weight: 700; font-size: 0.98rem; }
-    .product-price { font-weight: 800; color: #0f766e; font-size: 1rem; margin: 2px 0; }
-    .product-meta { font-size: 0.78rem; color: #64748b; }
+    .prod-details { flex: 1; min-width: 0; }
+    .prod-name { font-weight: 800; font-size: 0.98rem; }
+    .prod-price { font-weight: 800; color: #0d7a3e; font-size: 1rem; margin: 2px 0; }
+    .prod-meta { font-size: 0.78rem; color: #4b5563; margin-top: 2px; }
 
-    /* Seller Badge Beside Product */
-    .seller-side {
+    /* SELLER PROFILE BESIDE PRODUCT */
+    .seller-box {
+      width: 72px;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      width: 74px;
-      flex-shrink: 0;
-      cursor: pointer;
-      padding: 4px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
       border-radius: 8px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      padding: 6px 4px;
+      cursor: pointer;
     }
-    .seller-mini-pic {
-      width: 38px;
-      height: 38px;
+    .seller-avatar {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: #0f766e;
+      background: #0d7a3e;
       color: #ffffff;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -159,107 +195,85 @@
       margin-bottom: 4px;
       font-size: 0.9rem;
     }
-    .seller-mini-pic img { width: 100%; height: 100%; object-fit: cover; }
-    .seller-mini-name { font-size: 0.72rem; font-weight: 700; color: #0f766e; word-break: break-word; }
+    .seller-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .seller-label { font-size: 0.72rem; font-weight: 700; color: #0d7a3e; word-break: break-word; }
 
-    .product-bottom {
+    .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-top: 10px;
       padding-top: 8px;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid #f3f4f6;
       font-size: 0.8rem;
-      color: #475569;
     }
-
-    /* Bottom Bar (Wallet. and +Post) */
-    .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border-top: 1px solid #cbd5e1;
-      display: none;
-      justify-content: space-around;
-      padding: 14px 16px;
-      z-index: 20;
-    }
-    .bottom-action {
-      background: none;
+    .buy-btn {
+      background: #0d7a3e;
+      color: #ffffff;
       border: none;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #0f172a;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 700;
       cursor: pointer;
-      padding: 4px 16px;
     }
-    .bottom-action:hover { color: #0f766e; }
 
-    /* Profile Page */
-    .profile-box { padding: 18px 16px; border-bottom: 1px solid #e2e8f0; }
-    .pic-circle {
+    /* PROFILE PAGE */
+    .profile-header {
+      background: #ffffff;
+      padding: 20px 16px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .pic-upload {
       width: 76px;
       height: 76px;
       border-radius: 50%;
-      background: #0f766e;
+      background: #0d7a3e;
       color: #ffffff;
-      font-size: 1.5rem;
-      font-weight: 700;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       cursor: pointer;
       margin-bottom: 10px;
-      border: 2px dashed #94a3b8;
+      border: 2px dashed #9ca3af;
     }
-    .pic-circle img { width: 100%; height: 100%; object-fit: cover; }
-    .stats-row { display: flex; gap: 16px; margin-top: 12px; font-weight: 700; font-size: 0.9rem; }
+    .pic-upload img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Wallet Page */
-    .wallet-card {
-      margin: 16px;
-      padding: 20px;
-      border-radius: 14px;
-      background: #0f172a;
-      color: #ffffff;
-    }
-    .wallet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 16px 14px; }
-    .provider-box {
-      margin: 0 16px;
-      padding: 16px;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      background: #f8fafc;
-      display: none;
-    }
-    .provider-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 14px; }
-    .prov-btn {
-      padding: 12px 8px;
-      border-radius: 10px;
-      border: 2px solid #cbd5e1;
+    /* BOTTOM BAR (+POST ONLY, NO WALLET) */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
       background: #ffffff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      cursor: pointer;
-      text-align: center;
+      border-top: 1px solid #d1d5db;
+      padding: 12px 16px;
+      display: none;
+      justify-content: center;
+      z-index: 20;
     }
-    .prov-btn.active-orange { border-color: #f97316; background: #fff7ed; color: #c2410c; }
-    .prov-btn.active-mtn { border-color: #eab308; background: #fefce8; color: #854d0e; }
+    .post-fab {
+      background: #0d7a3e;
+      color: #ffffff;
+      border: none;
+      padding: 11px 36px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
 
-    /* Toast */
     .toast {
       position: fixed;
-      top: 14px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0f172a;
+      background: #111827;
       color: #ffffff;
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 20px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       z-index: 999;
       display: none;
@@ -271,63 +285,76 @@
 <div class="app">
   <div id="toast" class="toast"></div>
 
-  <!-- 1. COMPACT SIGN UP PAGE -->
-  <div id="screen-signup" class="screen active">
-    <div class="signup-box">
-      <h2>MARKETPLACE — Sign Up</h2>
-      <div class="signup-row">
-        <div>
-          <label>Name</label>
-          <input type="text" id="su-name" placeholder="Your Name" />
-        </div>
-        <div>
-          <label>Email</label>
-          <input type="email" id="su-email" placeholder="you@email.com" />
-        </div>
+  <!-- 1. SIGN UP / LOGIN PAGE (EXACT SCREENSHOT STYLE) -->
+  <div id="screen-auth" class="screen active">
+    <div class="auth-banner">
+      <h1>MARKETPLACE</h1>
+      <p>Buy &amp; Sell - No Scams</p>
+    </div>
+
+    <div class="auth-card">
+      <h2 id="auth-heading">MARKETPLACE</h2>
+
+      <div id="name-wrapper" class="field">
+        <label>Name</label>
+        <input type="text" id="auth-name" placeholder="Name" />
       </div>
-      <div style="margin-bottom: 14px;">
+
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="auth-email" placeholder="Email" />
+      </div>
+
+      <div class="field">
         <label>Password</label>
-        <input type="password" id="su-pass" placeholder="••••••••" />
+        <input type="password" id="auth-pass" placeholder="Password" />
       </div>
-      <button type="button" class="btn" onclick="handleSignUp()">SIGN UP</button>
+
+      <button type="button" id="auth-submit-btn" class="btn-green" onclick="submitAuth()">SIGN UP</button>
+      <button type="button" id="auth-toggle-btn" class="btn-outline-green" onclick="toggleAuthMode()">Already have account? Login</button>
     </div>
   </div>
 
   <!-- 2. HOMEPAGE -->
   <div id="screen-home" class="screen">
-    <div class="header">
-      <div class="header-title">MARKETPLACE</div>
-      <div class="header-subrow">
-        <select id="cat-filter" class="cat-select" onchange="renderProducts()">
-          <option value="All">Categories 🔻</option>
-          <option value="Electronics">Electronics</option>
-          <option value="Fashion">Fashion</option>
-          <option value="Home">Home</option>
-          <option value="Vehicles">Vehicles</option>
-          <option value="Other">Other</option>
-        </select>
-        <input type="text" id="search-box" placeholder="Search..." oninput="renderProducts()" style="padding:6px 10px; font-size:0.85rem;" />
-        <div class="profile-link" onclick="openOwnProfile()">Profile</div>
+    <div class="topbar">
+      <div class="topbar-row">
+        <h1>MARKETPLACE</h1>
+        <button type="button" class="profile-pill" onclick="openOwnProfile()">Profile</button>
       </div>
     </div>
 
-    <div>
-      <div class="section-heading">Products</div>
+    <div class="filter-bar">
+      <select id="cat-select" onchange="renderProducts()">
+        <option value="All">Categories 🔻</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Home">Home</option>
+        <option value="Vehicles">Vehicles</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="text" id="search-input" placeholder="Search products..." oninput="renderProducts()" />
     </div>
-    <div id="product-list" class="product-list"></div>
+
+    <div>
+      <div class="section-title">Products</div>
+    </div>
+    <div id="feed-list" class="feed"></div>
   </div>
 
   <!-- 3. PROFILE PAGE -->
   <div id="screen-profile" class="screen">
-    <div class="header">
-      <div class="header-subrow">
-        <button type="button" class="btn btn-sm btn-outline" onclick="goHome()">← Back</button>
-        <strong id="profile-header-label">Profile page</strong>
-        <span style="width:50px;"></span>
+    <div class="topbar">
+      <div class="topbar-row">
+        <button type="button" class="profile-pill" onclick="goHome()">← Home</button>
+        <h1 id="prof-header">Profile page</h1>
+        <button type="button" id="logout-btn" class="profile-pill" onclick="logout()">Logout</button>
       </div>
     </div>
 
-    <div class="profile-box">
-      <div class="pic-circle" onclick="triggerProfilePicUpload()" title="Tap to add/change Pic+">
-        <span id="prof-pic-content">Pic+</span>
+    <div class="profile-header">
+      <div class="pic-upload" onclick="pickProfilePic()">
+        <span id="prof-pic-box">Pic+</span>
       </div>
+      <input type="file" id="prof-pic-file" accept="image/*" style="display:none;" onchange="saveProfilePic(event)" />
+      <h2 id="prof-name" style="font-size:1.2rem;">Name</h2>
