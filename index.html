@@ -54,8 +54,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 </div>
 <div id="detailModal" class="modal hidden"><div class="modal-box"><button class="close" onclick="closeDetail()">×</button><img id="dImg"><h2 id="dTitle" style="margin-top:10px"></h2><p id="dCat"></p><h2 id="dPrice" style="color:#16a34a;margin:8px 0"></h2><p id="dDesc"></p><p id="dSeller" style="margin-top:10px;font-weight:700"></p><p id="dSellerRating" style="color:#666"></p><button class="btn-wa" onclick="chatSeller()">💬 Chat Seller</button><button class="btn2" onclick="closeDetail()">Close</button></div></div>
 <script>
-const SUPABASE_URL=https://rpxtvtcsvuxuipgyqvht.supabase.co
-const SUPABASE_KEY=sb_publishable_XNQqDs6ILnJoIk1gbyLssQ_Il-4tZUZ
+const SUPABASE_URL=https://rpxtvtcsvuxuipgyqvht.supabase.co SUPABASE_KEY=sb_publishable_XNQqDs6ILnJoIk1gbyLssQ_Il-4tZUZ
 try{
   if(SUPABASE_URL.includes("supabase.co") && !SUPABASE_URL.includes("YOUR-PROJECT") && SUPABASE_KEY.length>20){
     supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
