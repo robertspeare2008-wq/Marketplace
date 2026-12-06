@@ -25,11 +25,11 @@ text-align:center;
 }
 .h h1{
 font-size:28px;
+letter-spacing:3px;
 }
-</style>
-</head>
-<body>
-<style>
+.h p{
+font-size:12px;
+}
 .p{
 background:#fff;
 margin:12px;
@@ -37,11 +37,14 @@ border-radius:15px;
 padding:15px;
 display:flex;
 gap:12px;
+box-shadow:0 2px 8px
+rgba(0,0,0,.1);
 }
 .p img{
 width:70px;
 height:70px;
 border-radius:50%;
+object-fit:cover;
 border:3px solid #00A651;
 }
 .p button{
@@ -51,40 +54,84 @@ border:0;
 padding:7px 12px;
 border-radius:20px;
 margin-top:8px;
+font-weight:bold;
 }
-.s{margin:0 12px}
+</style>
+</head>
+<body>
+<style>
+.s{
+margin:0 12px;
+}
 .s input{
 width:100%;
 padding:12px;
 border-radius:25px;
+border:1px solid #ddd;
+}
+.c{
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding:12px;
+}
+.c button{
+white-space:nowrap;
+padding:8px 16px;
+border-radius:20px;
+border:1px solid #00A651;
+background:#fff;
+color:#00A651;
+font-weight:bold;
+}
+.c button.a{
+background:#00A651;
+color:#fff;
 }
 .g{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:8px;
-padding:0 8px;
+gap:12px;
+padding:0 12px;
 }
 .card{
 background:#fff;
-border-radius:10px;
+border-radius:15px;
 overflow:hidden;
+box-shadow:0 2px 8px
+rgba(0,0,0,.1);
 }
 .card img{
 width:100%;
-height:140px;
+height:150px;
 object-fit:cover;
 }
-</style>
-<style>
-.cb{padding:8px}
+.cb{
+padding:10px;
+}
+.cb b{
+font-size:14px;
+display:block;
+min-height:36px;
+}
+.pr{
+color:#00A651;
+font-weight:bold;
+font-size:16px;
+margin:5px 0;
+}
 .cb button{
 width:100%;
-padding:9px;
+padding:10px;
 border:0;
 border-radius:8px;
 background:#25D366;
 color:#fff;
+font-weight:bold;
+margin-top:6px;
 }
+</style>
+<style>
 .au{
 position:fixed;
 inset:0;
@@ -97,21 +144,23 @@ justify-content:center;
 padding:15px;
 color:#fff;
 }
-.au.hi{display:none}
+.au.hi{
+display:none;
+}
 .ab{
 background:#fff;
 color:#333;
 width:100%;
 max-width:360px;
-border-radius:18px;
-padding:18px;
+border-radius:20px;
+padding:20px;
 }
 .ab input{
 width:100%;
 padding:12px;
 margin:5px 0;
 border:1px solid #ddd;
-border-radius:9px;
+border-radius:10px;
 }
 .ab button{
 width:100%;
@@ -119,12 +168,32 @@ padding:12px;
 background:#00A651;
 color:#fff;
 border:0;
-border-radius:9px;
+border-radius:10px;
 margin-top:6px;
+font-weight:bold;
+}
+.gb{
+background:#fff!important;
+color:#333!important;
+border:1px solid #ddd!important;
+}
+.add{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+border-radius:50%;
+background:#00A651;
+color:#fff;
+font-size:35px;
+border:0;
 }
 </style>
 <div class="au" id="au">
-<h1>OMNI</h1>
+<h1 style="font-size:45px">
+OMNI
+</h1>
 <p>Everything In Liberia</p>
 <div class="ab">
 <input id="n"
@@ -134,7 +203,8 @@ placeholder="Email">
 <input id="pw"
 type="password"
 placeholder="Password 6+">
-<button onclick="G()">
+<button class="gb"
+onclick="G()">
 Continue with Google
 </button>
 <button onclick="A()">
@@ -149,36 +219,88 @@ Log In
 </div>
 <div class="h">
 <h1>OMNI</h1>
-<p>Everything. In One Place.</p>
+<p>
+Everything. In One Place.
+In Liberia.
+</p>
 </div>
 <div class="p">
-<img src="https://via.placeholder.com/100?text=OMNI">
-<div>
-<b id="pn">Loading...</b>
+<img id="pp"
+src="https://via.placeholder.com/100?text=OMNI">
+<div style="flex:1">
+<b id="pn"
+style="font-size:18px">
+Loading...
+</b>
+<div id="pb"
+style="font-size:13px;
+color:#444">
+Products Available
+</div>
 <div id="pe"
 style="font-size:13px;
 color:#00A651">
 </div>
-<button onclick="L()">
+<div style="font-size:12px;
+color:#888">
+Monrovia, Liberia
+</div>
+<button onclick="PIC()">
++ Change Pic
+</button>
+<button onclick="EP()"
+style="background:#111">
+Edit Bio & Email
+</button>
+<button onclick="L()"
+style="background:#FF3B30">
 Log Out
 </button>
 </div>
 </div>
+<div style="margin:12px;
+text-align:center;
+font-size:12px;
+color:#666">
+Showing products instantly
+- No waiting!
+</div>
 <div class="s">
 <input id="q"
-placeholder="Search..."
+placeholder="Search Power Bank,
+iPhone, Shoes..."
 oninput="S()">
+</div>
+<div class="c">
+<button class="a"
+onclick="CT('All',this)">
+All
+</button>
+<button
+onclick="CT('Phones',this)">
+Phones
+</button>
+<button
+onclick="CT('Electronics',this)">
+Electronics
+</button>
+<button
+onclick="CT('Fashion',this)">
+Fashion
+</button>
+<button
+onclick="CT('Home',this)">
+Home
+</button>
+<button
+onclick="CT('Cars',this)">
+Cars
+</button>
 </div>
 <div class="g" id="gr">
 </div>
-<button onclick="AP()"
-style="position:fixed;
-bottom:18px;right:18px;
-width:58px;height:58px;
-border-radius:50%;
-background:#00A651;
-color:#fff;font-size:32px;
-border:0">+</button>
+<button class="add"
+onclick="AP()">+</button>
 <script>
 let U=JSON.parse(
 localStorage.getItem('u')
@@ -243,17 +365,43 @@ function L(){
 localStorage.removeItem('u');
 location.reload();
 }
+function PIC(){
+alert('Change Pic coming in next update - your photo will save soon!');
+}
+function EP(){
+let n=prompt('New Name:',U?U.n:'');
+if(n){U.n=n;
+localStorage.setItem('u',
+JSON.stringify(U));
+D();}
+}
 if(U)D();
 let P=[
-{n:'Power Bank',pr:20,
-s:'OMNI Shop'},
-{n:'iPhone 12 Pro',pr:350,
-s:'Monrovia Phones'},
-{n:'Nike Air Force 1',pr:45,
-s:'Sneaker Hub'},
-{n:'HP Laptop',pr:450,
-s:'Tech City'}
+{n:'Power Bank 20000mAh Fast Charge',
+pr:20,c:'Electronics',
+s:'OMNI Shop',
+i:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&q=60'},
+{n:'iPhone 12 Pro Very Clean',
+pr:350,c:'Phones',
+s:'Monrovia Phones',
+i:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=60'},
+{n:'Nike Air Force 1 Size 42',
+pr:45,c:'Fashion',
+s:'Sneaker Hub LR',
+i:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=60'},
+{n:'HP Laptop 15.6 8GB RAM',
+pr:450,c:'Electronics',
+s:'Tech City LR',
+i:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=60'}
 ];
+let C2='All';
+function CT(c,b){
+C2=c;
+document.querySelectorAll('.c button')
+.forEach(x=>x.classList.remove('a'));
+b.classList.add('a');
+S();
+}
 function S(){
 let q=
 document.getElementById('q')
@@ -262,16 +410,19 @@ let g=
 document.getElementById('gr');
 g.innerHTML='';
 P.forEach(p=>{
-if(p.n.toLowerCase()
+if((C2=='All'||p.c==C2)
+&&p.n.toLowerCase()
 .includes(q)){
 let d=
 document.createElement('div');
 d.className='card';
 d.innerHTML=
-'<div class="cb"><b>'
-+p.n+'</b><div>$'
-+p.pr+'</div><div>'
-+p.s+'</div><button>Chat</button></div>';
+'<img src="'+p.i+'">'
++'<div class="cb"><b>'
++p.n+'</b><div class="pr">$'
++p.pr+'</div><div style="font-size:12px;color:#666">'
++p.s+' • '+p.c
++'</div><button>Chat Seller</button></div>';
 g.appendChild(d);
 }});
 }
@@ -280,7 +431,9 @@ let n=prompt('Product Name:');
 if(!n)return;
 let pr=prompt('Price $:');
 P.unshift({n:n,pr:pr,
-s:U?U.n:'My Shop'});
+c:'Other',
+s:U?U.n:'My Shop',
+i:'https://via.placeholder.com/400/00A651/ffffff?text='+n});
 S();
 alert('Posted!');
 }
