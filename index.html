@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OMNI - Everything In One Place</title>
 <meta name="theme-color" content="#00A651">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f2f2f2;padding-bottom:80px}
@@ -41,6 +42,7 @@ body{background:#f2f2f2;padding-bottom:80px}
 .modal-box button{width:100%;padding:13px;background:#00A651;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:8px}
 .closeBtn{background:#eee !important;color:#333 !important}
 .preview{width:100%;height:180px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}
+.status{margin:12px;text-align:center;font-size:12px;color:#666}
 </style>
 </head>
 <body>
@@ -50,19 +52,20 @@ body{background:#f2f2f2;padding-bottom:80px}
   <p>Everything. In One Place. In Liberia. 🇱🇷</p>
 </div>
 
-<!-- PROFILE - NO RATING, JUST BIO + EMAIL -->
 <div class="profile">
   <img id="profilePic" src="https://via.placeholder.com/100?text=OMNI">
   <div style="flex:1">
-    <b id="profileName">My Shop</b>
-    <div class="bio" id="profileBio">Welcome to my shop! I sell quality products in Monrovia. Chat me on WhatsApp to buy.</div>
-    <div class="email" id="profileEmail">📧 myshop@gmail.com</div>
+    <b id="profileName">Jonathan Speare</b>
+    <div class="bio" id="profileBio">Products Available</div>
+    <div class="email" id="profileEmail">📧 spearejonathan6@gmail.com</div>
     <div style="font-size:12px;color:#888;margin-top:3px">Monrovia, Liberia</div>
     <button onclick="document.getElementById('picInput').click()">+ Change Pic</button>
     <button class="edit" onclick="openModal('editProfileModal')">✏️ Edit Bio & Email</button>
     <input type="file" id="picInput" accept="image/*" style="display:none">
   </div>
 </div>
+
+<div class="status" id="syncStatus">📱 Local Mode - Only you see products. Paste Supabase below to make everyone see.</div>
 
 <div class="search"><input id="searchInput" placeholder="🔍 Search Power Bank, iPhone, Shoes..." oninput="renderProducts()"></div>
 
@@ -72,31 +75,32 @@ body{background:#f2f2f2;padding-bottom:80px}
   <button onclick="setCat('Electronics',this)">🔌 Electronics</button>
   <button onclick="setCat('Fashion',this)">👟 Fashion</button>
   <button onclick="setCat('Home',this)">🏠 Home</button>
+  <button onclick="setCat('Cars',this)">🚗 Cars</button>
+  <button onclick="setCat('Beauty',this)">💄 Beauty</button>
+  <button onclick="setCat('Other',this)">📦 Other</button>
 </div>
 
 <div class="grid" id="productGrid"></div>
 
 <button class="addBtn" onclick="openModal('addModal')">+</button>
 
-<!-- EDIT PROFILE MODAL - BIO + EMAIL ONLY -->
 <div class="modal" id="editProfileModal">
   <div class="modal-box">
     <h2>✏️ Edit Profile</h2>
     <input id="editName" placeholder="Your Shop Name">
-    <textarea id="editBio" rows="3" placeholder="Your Bio - e.g. I sell quality phones in Monrovia..."></textarea>
-    <input id="editEmail" placeholder="Your Email - e.g. myshop@gmail.com">
+    <textarea id="editBio" rows="3" placeholder="Your Bio"></textarea>
+    <input id="editEmail" placeholder="Your Email">
     <button onclick="saveProfile()">✅ Save Profile</button>
     <button class="closeBtn" onclick="closeModal('editProfileModal')">Close</button>
   </div>
 </div>
 
-<!-- ADD PRODUCT MODAL -->
 <div class="modal" id="addModal">
   <div class="modal-box">
     <h2>➕ Sell Something</h2>
-    <input id="pName" placeholder="Product Name - e.g. Power Bank 20000mAh">
-    <input id="pPrice" type="number" placeholder="Price in $ - e.g. 20">
-    <select id="pCat"><option>Phones</option><option>Electronics</option><option>Fashion</option><option>Home</option></select>
+    <input id="pName" placeholder="Product Name">
+    <input id="pPrice" type="number" placeholder="Price in $">
+    <select id="pCat"><option>Phones</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Cars</option><option>Beauty</option><option>Other</option></select>
     <input id="pSeller" placeholder="Your Name / Shop Name">
     <input id="pPhone" placeholder="WhatsApp Number - 0770XXXXXX">
     <button onclick="document.getElementById('pImage').click()" style="background:#FF6B00">📸 Add Product Picture</button>
@@ -108,7 +112,33 @@ body{background:#f2f2f2;padding-bottom:80px}
 </div>
 
 <script>
-// --- PROFILE PIC SAVE ---
+// ============================================================
+// ⭐⭐⭐ STEP 1 - PASTE YOUR SUPABASE HERE - ONLY 2 LINES ⭐⭐⭐
+// ============================================================
+// Go to Supabase -> Settings -> API -> Copy them
+// 1. URL looks like: https://abc123.supabase.co
+// 2. KEY looks like: sb_publishable_abc123...
+// Paste EACH ONE between the " " quotes. Do not delete the quotes!
+
+const MY_URL = https://abc123.supabase.co
+
+const MY_KEY =sb_publishable_XNQqDs6ILnJoIk1gbyLssQ_Il-4tZUZ
+
+// ============================================================
+// ⭐⭐⭐ STEP 2 - DO NOT TOUCH BELOW THIS LINE ⭐⭐⭐
+// ============================================================
+
+let supabaseClient = null;
+let useSupabase = false;
+
+if (MY_URL.startsWith("http")) {
+  supabaseClient = supabase.createClient(MY_URL, MY_KEY);
+  useSupabase = true;
+  document.getElementById('syncStatus').innerText = "🌍 Supabase LIVE - Everyone sees all products!";
+  document.getElementById('syncStatus').style.color = "#00A651";
+}
+
+// PROFILE - BIO + EMAIL ONLY, NO RATING
 let savedPic = localStorage.getItem('omni_profilePic');
 if(savedPic) document.getElementById('profilePic').src = savedPic;
 document.getElementById('picInput').addEventListener('change', function(e){
@@ -117,15 +147,12 @@ document.getElementById('picInput').addEventListener('change', function(e){
   r.onload=function(){ document.getElementById('profilePic').src=r.result; localStorage.setItem('omni_profilePic', r.result); alert('✅ Profile pic saved!'); };
   r.readAsDataURL(f);
 });
-
-// --- PROFILE BIO + EMAIL SAVE ---
 let savedName = localStorage.getItem('omni_name');
 let savedBio = localStorage.getItem('omni_bio');
 let savedEmail = localStorage.getItem('omni_email');
 if(savedName) document.getElementById('profileName').innerText = savedName;
 if(savedBio) document.getElementById('profileBio').innerText = savedBio;
 if(savedEmail) document.getElementById('profileEmail').innerText = "📧 " + savedEmail;
-
 function saveProfile(){
   let n=document.getElementById('editName').value;
   let b=document.getElementById('editBio').value;
@@ -133,19 +160,39 @@ function saveProfile(){
   if(n){ document.getElementById('profileName').innerText=n; localStorage.setItem('omni_name', n); }
   if(b){ document.getElementById('profileBio').innerText=b; localStorage.setItem('omni_bio', b); }
   if(em){ document.getElementById('profileEmail').innerText="📧 "+em; localStorage.setItem('omni_email', em); }
-  closeModal('editProfileModal');
-  alert('✅ Profile saved!');
+  closeModal('editProfileModal'); alert('✅ Profile saved!');
 }
 
-// --- PRODUCTS - NO RATING ---
-let products = JSON.parse(localStorage.getItem('omni_products') || 'null') || [
+// PRODUCTS - 12 PRODUCTS
+let demoProducts = [
   {name:"Power Bank 20000mAh Fast Charge", price:20, cat:"Electronics", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500"},
   {name:"iPhone 12 Pro - Very Clean", price:350, cat:"Phones", seller:"Monrovia Phones", phone:"0770654321", img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"},
   {name:"Nike Air Force 1 - Size 42", price:45, cat:"Fashion", seller:"Sneaker Hub LR", phone:"0880123456", img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
-  {name:"LED Ring Light + Tripod", price:25, cat:"Home", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=500"}
+  {name:"LED Ring Light + Tripod", price:25, cat:"Home", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=500"},
+  {name:"Samsung Galaxy A54 - New", price:280, cat:"Phones", seller:"Monrovia Phones", phone:"0770654321", img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500"},
+  {name:"HP Laptop 15.6 - 8GB RAM", price:450, cat:"Electronics", seller:"Tech City LR", phone:"0770111222", img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
+  {name:"Toyota Corolla 2015 - Clean", price:6500, cat:"Cars", seller:"Auto Mart", phone:"0880555666", img:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=500"},
+  {name:"Women's Handbag - Leather", price:30, cat:"Fashion", seller:"Bella Boutique", phone:"0770333444", img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"},
+  {name:"Hair Dryer + Straightener Set", price:35, cat:"Beauty", seller:"Beauty Palace", phone:"0770444555", img:"https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=500"},
+  {name:"Standing Fan - 16 Inch", price:40, cat:"Home", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=500"},
+  {name:"Football - Size 5 Original", price:15, cat:"Other", seller:"Sports Hub", phone:"0770555666", img:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500"},
+  {name:"School Backpack - Durable", price:18, cat:"Other", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"}
 ];
+
+let products = [];
 let currentCat='All';
 let tempImg="";
+
+async function loadProducts(){
+  if(useSupabase){
+    let {data, error} = await supabaseClient.from('products').select('*').order('created_at',{ascending:false});
+    if(!error && data && data.length>0){ products = data; renderProducts(); return; }
+    if(!error && data.length===0){ products = []; renderProducts(); return; }
+  }
+  let saved = JSON.parse(localStorage.getItem('omni_products') || '[]');
+  products = [...saved, ...demoProducts];
+  renderProducts();
+}
 
 document.getElementById('pImage').addEventListener('change', function(e){
   let f=e.target.files[0]; if(!f) return;
@@ -160,7 +207,7 @@ function renderProducts(){
   let q=document.getElementById('searchInput').value.toLowerCase();
   let grid=document.getElementById('productGrid'); grid.innerHTML="";
   let filtered=products.filter(p=> (currentCat==='All'||p.cat===currentCat) && p.name.toLowerCase().includes(q));
-  if(filtered.length===0){ grid.innerHTML='<p style="grid-column:1/3;text-align:center;padding:30px;color:#666">No products yet. Tap + to add first product!</p>'; return; }
+  if(filtered.length===0){ grid.innerHTML='<p style="grid-column:1/3;text-align:center;padding:30px;color:#666">No products in this category yet. Tap + to add!</p>'; return; }
   filtered.forEach((p)=>{
     grid.innerHTML+=`<div class="card">
       <img src="${p.img}">
@@ -168,13 +215,13 @@ function renderProducts(){
         <b>${p.name}</b>
         <div class="price">$${p.price}</div>
         <div class="seller">${p.seller} • ${p.cat}</div>
-        <button class="chatBtn" onclick="chatSeller('${p.phone}','${p.name}','${p.price}')">💬 Chat Seller on WhatsApp</button>
+        <button class="chatBtn" onclick="chatSeller('${p.phone}','${p.name}','${p.price}')">💬 Chat Seller</button>
       </div>
     </div>`;
   });
 }
 
-function addProduct(){
+async function addProduct(){
   let name=document.getElementById('pName').value;
   let price=parseFloat(document.getElementById('pPrice').value);
   let cat=document.getElementById('pCat').value;
@@ -182,22 +229,28 @@ function addProduct(){
   let phone=document.getElementById('pPhone').value;
   if(!name || !price){ alert('Please add Name and Price'); return; }
   let img = tempImg || "https://via.placeholder.com/500?text="+encodeURIComponent(name);
-  products.unshift({name, price, cat, seller, phone, img});
-  localStorage.setItem('omni_products', JSON.stringify(products));
+  let newProd = {name, price, cat, seller, phone, img};
+  if(useSupabase){
+    let {error} = await supabaseClient.from('products').insert([newProd]);
+    if(error){ alert('Supabase error: '+error.message); return; }
+    alert('✅ Posted to Supabase! EVERYONE will see it!');
+  } else {
+    let saved = JSON.parse(localStorage.getItem('omni_products') || '[]');
+    saved.unshift(newProd); localStorage.setItem('omni_products', JSON.stringify(saved));
+    alert('✅ Posted LOCALLY! Only you see it. Paste Supabase to make everyone see it.');
+  }
   tempImg=""; document.getElementById('pPreview').style.display='none';
   document.getElementById('pName').value=""; document.getElementById('pPrice').value="";
-  closeModal('addModal'); renderProducts();
-  alert('✅ Product posted!');
+  closeModal('addModal'); loadProducts();
 }
 
 function chatSeller(phone, name, price){
   let msg=`Hi! I want to buy ${name} for $${price} on OMNI Marketplace`;
   window.open(`https://wa.me/231${phone.replace(/^0/,'')}?text=${encodeURIComponent(msg)}`, '_blank');
 }
-
 function openModal(id){ document.getElementById(id).classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); }
-renderProducts();
+loadProducts();
 </script>
 </body>
 </html>
