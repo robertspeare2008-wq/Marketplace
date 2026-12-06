@@ -65,7 +65,7 @@ body{background:#f2f2f2;padding-bottom:90px}
   </div>
 </div>
 
-<div class="status" id="syncStatus">🔄 Connecting to Supabase...</div>
+<div class="status" id="syncStatus">Loading...</div>
 
 <div class="search"><input id="searchInput" placeholder="🔍 Search Power Bank, iPhone, Shoes..." oninput="renderProducts()"></div>
 
@@ -112,70 +112,59 @@ body{background:#f2f2f2;padding-bottom:90px}
 </div>
 
 <script>
-// ============================================================
-// ⭐⭐⭐ PASTE YOUR SUPABASE HERE - ONLY 2 LINES ⭐⭐⭐
-// ============================================================
+// ⭐⭐⭐ PASTE SUPABASE HERE - ONLY 2 LINES ⭐⭐⭐
 
-const MY_URL =https://abc123.supabase.co
+const MY_URL = https://rpxtvtcsvuxuipgyqvht.supabase.co
 
 const MY_KEY = sb_publishable_XNQqDs6ILnJoIk1gbyLssQ_Il-4tZUZ
 
-// ============================================================
-// DO NOT TOUCH BELOW - IT IS FIXED TO NEVER STUCK
-// ============================================================
+// DO NOT TOUCH BELOW
 
 let supabaseClient = null;
 let useSupabase = false;
-
 try {
   if (MY_URL && MY_URL.startsWith("http") && typeof supabase !== "undefined") {
     supabaseClient = supabase.createClient(MY_URL, MY_KEY);
     useSupabase = true;
   }
-} catch(e) {
-  console.log("Supabase init failed, using local", e);
-  useSupabase = false;
-}
+} catch(e) { useSupabase = false; }
 
-// DEMO PRODUCTS - SHOW INSTANTLY SO PAGE NEVER BLANK
+// FIXED: No more ' in names - Removed Womens apostrophe
 let demoProducts = [
   {name:"Power Bank 20000mAh Fast Charge", price:20, cat:"Electronics", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500"},
-  {name:"iPhone 12 Pro - Very Clean", price:350, cat:"Phones", seller:"Monrovia Phones", phone:"0770654321", img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"},
-  {name:"Nike Air Force 1 - Size 42", price:45, cat:"Fashion", seller:"Sneaker Hub LR", phone:"0880123456", img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
-  {name:"LED Ring Light + Tripod", price:25, cat:"Home", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=500"},
-  {name:"Samsung Galaxy A54 - New", price:280, cat:"Phones", seller:"Monrovia Phones", phone:"0770654321", img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500"},
-  {name:"HP Laptop 15.6 - 8GB RAM", price:450, cat:"Electronics", seller:"Tech City LR", phone:"0770111222", img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
-  {name:"Toyota Corolla 2015 - Clean", price:6500, cat:"Cars", seller:"Auto Mart", phone:"0880555666", img:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=500"},
-  {name:"Women's Handbag - Leather", price:30, cat:"Fashion", seller:"Bella Boutique", phone:"0770333444", img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"},
-  {name:"Hair Dryer + Straightener Set", price:35, cat:"Beauty", seller:"Beauty Palace", phone:"0770444555", img:"https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=500"},
-  {name:"Standing Fan - 16 Inch", price:40, cat:"Home", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=500"},
-  {name:"Football - Size 5 Original", price:15, cat:"Other", seller:"Sports Hub", phone:"0770555666", img:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500"},
-  {name:"School Backpack - Durable", price:18, cat:"Other", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"}
+  {name:"iPhone 12 Pro Very Clean", price:350, cat:"Phones", seller:"Monrovia Phones", phone:"0770654321", img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"},
+  {name:"Nike Air Force 1 Size 42", price:45, cat:"Fashion", seller:"Sneaker Hub LR", phone:"0880123456", img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+  {name:"LED Ring Light Plus Tripod", price:25, cat:"Home", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=500"},
+  {name:"Samsung Galaxy A54 New", price:280, cat:"Phones", seller:"Monrovia Phones", phone:"0770654321", img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500"},
+  {name:"HP Laptop 15.6 8GB RAM", price:450, cat:"Electronics", seller:"Tech City LR", phone:"0770111222", img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
+  {name:"Toyota Corolla 2015 Clean", price:6500, cat:"Cars", seller:"Auto Mart", phone:"0880555666", img:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=500"},
+  {name:"Womens Handbag Leather", price:30, cat:"Fashion", seller:"Bella Boutique", phone:"0770333444", img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"},
+  {name:"Hair Dryer Plus Straightener Set", price:35, cat:"Beauty", seller:"Beauty Palace", phone:"0770444555", img:"https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=500"},
+  {name:"Standing Fan 16 Inch", price:40, cat:"Home", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=500"},
+  {name:"Football Size 5 Original", price:15, cat:"Other", seller:"Sports Hub", phone:"0770555666", img:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=500"},
+  {name:"School Backpack Durable", price:18, cat:"Other", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"}
 ];
 
 let allProducts = [...demoProducts];
 let currentCat = 'All';
 let tempImg = "";
 
-// 1. SHOW PRODUCTS INSTANTLY - NEVER WAIT FOR SUPABASE
 renderProducts();
 
-// 2. THEN TRY SUPABASE IN BACKGROUND
 async function loadFromSupabase(){
   if(!useSupabase){
     document.getElementById('syncStatus').innerText = "📱 Local Mode - Paste Supabase keys to make everyone see.";
     return;
   }
-  document.getElementById('syncStatus').innerText = "🔄 Connecting to Supabase...";
   try {
-    let {data, error} = await supabaseClient.from('products').select('*').order('created_at',{ascending:false});
-    if(error){
-      document.getElementById('syncStatus').innerText = "⚠️ Supabase error: " + error.message + " - Showing local products.";
+    let res = await supabaseClient.from('products').select('*').order('created_at',{ascending:false});
+    if(res.error){
+      document.getElementById('syncStatus').innerText = "⚠️ Supabase error: " + res.error.message;
       return;
     }
-    if(data && data.length > 0){
-      allProducts = data;
-      document.getElementById('syncStatus').innerText = "🌍 Supabase LIVE - Everyone sees " + data.length + " products!";
+    if(res.data && res.data.length > 0){
+      allProducts = res.data;
+      document.getElementById('syncStatus').innerText = "🌍 Supabase LIVE - Everyone sees " + res.data.length + " products!";
       document.getElementById('syncStatus').style.color = "#00A651";
     } else {
       document.getElementById('syncStatus').innerText = "🌍 Supabase LIVE - No products yet in Supabase. Tap + to add first!";
@@ -184,12 +173,11 @@ async function loadFromSupabase(){
     }
     renderProducts();
   } catch(e){
-    document.getElementById('syncStatus').innerText = "⚠️ Supabase failed - Showing local products. Check internet.";
+    document.getElementById('syncStatus').innerText = "⚠️ Supabase failed - Showing local products.";
   }
 }
 loadFromSupabase();
 
-// PROFILE
 let savedPic = localStorage.getItem('omni_profilePic');
 if(savedPic) document.getElementById('profilePic').src = savedPic;
 document.getElementById('picInput').addEventListener('change', function(e){
@@ -232,21 +220,26 @@ function renderProducts(){
   let q=document.getElementById('searchInput').value.toLowerCase();
   let grid=document.getElementById('productGrid');
   grid.innerHTML="";
-  let filtered=allProducts.filter(p=> (currentCat==='All'||p.cat===currentCat) && p.name.toLowerCase().includes(q));
+  let filtered = [];
+  for(let i=0;i<allProducts.length;i++){
+    let p = allProducts[i];
+    if((currentCat==='All'||p.cat===currentCat) && p.name.toLowerCase().includes(q)){
+      filtered.push({p:p, idx:i});
+    }
+  }
   if(filtered.length===0){
     grid.innerHTML='<p style="grid-column:1/3;text-align:center;padding:30px;color:#666">No products here yet. Tap + to add first!</p>';
     return;
   }
-  filtered.forEach((p)=>{
-    grid.innerHTML+=`<div class="card">
-      <img src="${p.img}" onerror="this.src='https://via.placeholder.com/500?text=OMNI'">
-      <div class="card-body">
-        <b>${p.name}</b>
-        <div class="price">$${p.price}</div>
-        <div class="seller">${p.seller} • ${p.cat}</div>
-        <button class="chatBtn" onclick="chatSeller('${p.phone}','${p.name}','${p.price}')">💬 Chat Seller</button>
-      </div>
-    </div>`;
+  // FIXED: Use index number, not name, so ' never breaks code
+  filtered.forEach(function(item){
+    let p = item.p;
+    let div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = '<img src="' + p.img + '" onerror="this.src=\'https://via.placeholder.com/500?text=OMNI\'"><div class="card-body"><b></b><div class="price">$' + p.price + '</div><div class="seller">' + p.seller + ' • ' + p.cat + '</div><button class="chatBtn">💬 Chat Seller</button></div>';
+    div.querySelector('b').textContent = p.name;
+    div.querySelector('.chatBtn').onclick = function(){ chatSellerByIndex(item.idx); };
+    grid.appendChild(div);
   });
 }
 
@@ -258,15 +251,14 @@ async function addProduct(){
   let phone=document.getElementById('pPhone').value;
   if(!name || !price){ alert('Please add Name and Price'); return; }
   let img = tempImg || "https://via.placeholder.com/500?text="+encodeURIComponent(name);
-  let newProd = {name, price, cat, seller, phone, img};
-  // FORCED: ALWAYS SAVE TO SUPABASE FIRST
+  let newProd = {name:name, price:price, cat:cat, seller:seller, phone:phone, img:img};
   if(useSupabase){
-    let {error} = await supabaseClient.from('products').insert([newProd]);
-    if(error){ alert('Supabase error: '+error.message+'\n\nGo to Supabase -> Authentication -> Policies -> Turn OFF RLS or Add Policy for products'); return; }
+    let res = await supabaseClient.from('products').insert([newProd]);
+    if(res.error){ alert('Supabase error: '+res.error.message); return; }
     alert('✅ Posted to Supabase! EVERYONE will see it now!');
     loadFromSupabase();
   } else {
-    alert('⚠️ You have NOT pasted Supabase keys yet! Product saved locally only. Paste keys to make everyone see.');
+    alert('⚠️ Paste Supabase keys first! Saved locally only.');
     allProducts.unshift(newProd);
     renderProducts();
   }
@@ -275,9 +267,10 @@ async function addProduct(){
   closeModal('addModal');
 }
 
-function chatSeller(phone, name, price){
-  let msg=`Hi! I want to buy ${name} for $${price} on OMNI Marketplace`;
-  window.open(`https://wa.me/231${phone.replace(/^0/,'')}?text=${encodeURIComponent(msg)}`, '_blank');
+function chatSellerByIndex(idx){
+  let p = allProducts[idx];
+  let msg = "Hi! I want to buy " + p.name + " for $" + p.price + " on OMNI Marketplace";
+  window.open("https://wa.me/231" + p.phone.replace(/^0/,'') + "?text=" + encodeURIComponent(msg), '_blank');
 }
 function openModal(id){ document.getElementById(id).classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); }
