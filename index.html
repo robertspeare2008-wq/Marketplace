@@ -1,358 +1,290 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OMNI - Everything In One Place</title>
-<meta name="theme-color" content="#00A651">
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1">
+<title>OMNI</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f2f2f2;padding-bottom:90px}
-.header{background:#00A651;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
-.header h1{font-size:28px;letter-spacing:3px}
-.header p{font-size:12px;opacity:.9}
-.profile{background:#fff;margin:12px;border-radius:15px;padding:15px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.profile img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #00A651;flex-shrink:0}
-.profile b{font-size:18px}
-.profile .bio{font-size:13px;color:#444;margin:4px 0;line-height:1.4}
-.profile .email{font-size:13px;color:#00A651}
-.profile button{background:#00A651;color:#fff;border:none;padding:7px 12px;border-radius:20px;margin-top:8px;font-weight:bold;margin-right:6px}
-.profile button.edit{background:#111}
-.profile button.logout{background:#FF3B30}
-.search{margin:0 12px}
-.search input{width:100%;padding:12px;border-radius:25px;border:1px solid #ddd;outline:none;font-size:15px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:12px}
-.cats button{white-space:nowrap;padding:8px 16px;border-radius:20px;border:1px solid #00A651;background:#fff;color:#00A651;font-weight:bold;flex-shrink:0}
-.cats button.active{background:#00A651;color:#fff}
-.today{padding:0 12px;display:flex;justify-content:space-between;align-items:center;margin:5px 0}
-.today b{font-size:18px}
-.today span{color:#00A651;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px}
-.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.1)}
-.card img{width:100%;height:140px;object-fit:cover;background:#ddd;display:block}
-.card-body{padding:8px}
-.card-body b{font-size:13px;display:block;min-height:32px;line-height:1.2}
-.price{color:#111;font-weight:bold;font-size:15px;margin:4px 0}
-.seller{font-size:11px;color:#666}
-.pending{font-size:11px;color:#FF6B00;font-weight:bold}
-.card button{width:100%;padding:9px;border:none;border-radius:8px;font-weight:bold;margin-top:5px;cursor:pointer;font-size:13px}
-.chatBtn{background:#25D366;color:#fff}
-.addBtn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;border-radius:50%;background:#00A651;color:#fff;font-size:35px;border:none;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:20}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;align-items:flex-end}
-.modal.open{display:flex}
-.modal-box{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:20px;max-height:90vh;overflow-y:auto}
-.modal-box h2{margin-bottom:12px}
-.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-.modal-box button{width:100%;padding:13px;background:#00A651;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:8px}
-.closeBtn{background:#eee !important;color:#333 !important}
-.preview{width:100%;height:180px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}
-.status{margin:8px 12px;text-align:center;font-size:12px;color:#666}
-.signup-screen{position:fixed;inset:0;background:#00A651;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;color:#fff;overflow-y:auto}
-.signup-screen.hidden{display:none}
-.signup-box{background:#fff;color:#333;width:100%;max-width:400px;border-radius:20px;padding:20px}
-.signup-box h2{color:#00A651;text-align:center;margin-bottom:5px}
-.signup-box p{text-align:center;font-size:13px;color:#666;margin-bottom:10px}
-.signup-box input{width:100%;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-.signup-box button{width:100%;padding:13px;background:#00A651;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:10px;font-size:16px}
-.googleBtn{background:#fff !important;color:#333 !important;border:1px solid #ddd !important;display:flex;align-items:center;justify-content:center;gap:8px}
-.divider{text-align:center;margin:12px 0;color:#999;font-size:12px}
-.switchLink{text-align:center;margin-top:12px;font-size:13px;color:#00A651;font-weight:bold;cursor:pointer}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+body{
+background:#f2f2f2;
+padding-bottom:90px;
+}
+.h{
+background:#00A651;
+color:#fff;
+padding:15px;
+text-align:center;
+}
+.h h1{
+font-size:28px;
+}
 </style>
 </head>
 <body>
-
-<!-- SIGN UP / LOGIN - SIMPLE LIKE FACEBOOK -->
-<div class="signup-screen" id="signupScreen">
-  <h1 style="font-size:45px;letter-spacing:5px">OMNI</h1>
-  <p style="margin:5px 0 15px">Everything. In One Place. In Liberia. 🇱🇷</p>
-  <div class="signup-box">
-    <h2 id="authTitle">👋 Create Account</h2>
-    <p id="authSub">Join OMNI for free - Buy & sell in Liberia</p>
-
-    <!-- Google Button -->
-    <button class="googleBtn" onclick="signInWithGoogle()">🔵 Continue with Google</button>
-    <div class="divider">— OR —</div>
-
-    <!-- Name - Only for Sign Up -->
-    <div id="nameField"><input id="suName" placeholder="Full Name - e.g. Mary Speare"></div>
-    <input id="suEmail" type="email" placeholder="Email - e.g. mary@gmail.com">
-    <input id="suPassword" type="password" placeholder="Password - 6+ characters">
-    <input id="suPhone" placeholder="WhatsApp Number (optional) - 0770XXXXXX">
-
-    <button onclick="doAuth()" id="authBtn">✅ Create My FREE Account</button>
-    <div class="switchLink" id="switchLink" onclick="toggleAuth()">Already have account? Log In →</div>
-    <p style="font-size:11px;margin-top:10px">By joining, you agree to OMNI Terms. No fee. Works on weak internet.</p>
-  </div>
+<style>
+.p{
+background:#fff;
+margin:12px;
+border-radius:15px;
+padding:15px;
+display:flex;
+gap:12px;
+}
+.p img{
+width:70px;
+height:70px;
+border-radius:50%;
+border:3px solid #00A651;
+}
+.p button{
+background:#00A651;
+color:#fff;
+border:0;
+padding:7px 12px;
+border-radius:20px;
+margin-top:8px;
+}
+.s{margin:0 12px}
+.s input{
+width:100%;
+padding:12px;
+border-radius:25px;
+}
+.g{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+padding:0 8px;
+}
+.card{
+background:#fff;
+border-radius:10px;
+overflow:hidden;
+}
+.card img{
+width:100%;
+height:140px;
+object-fit:cover;
+}
+</style>
+<style>
+.cb{padding:8px}
+.cb button{
+width:100%;
+padding:9px;
+border:0;
+border-radius:8px;
+background:#25D366;
+color:#fff;
+}
+.au{
+position:fixed;
+inset:0;
+background:#00A651;
+z-index:100;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:15px;
+color:#fff;
+}
+.au.hi{display:none}
+.ab{
+background:#fff;
+color:#333;
+width:100%;
+max-width:360px;
+border-radius:18px;
+padding:18px;
+}
+.ab input{
+width:100%;
+padding:12px;
+margin:5px 0;
+border:1px solid #ddd;
+border-radius:9px;
+}
+.ab button{
+width:100%;
+padding:12px;
+background:#00A651;
+color:#fff;
+border:0;
+border-radius:9px;
+margin-top:6px;
+}
+</style>
+<div class="au" id="au">
+<h1>OMNI</h1>
+<p>Everything In Liberia</p>
+<div class="ab">
+<input id="n"
+placeholder="Full Name">
+<input id="e"
+placeholder="Email">
+<input id="pw"
+type="password"
+placeholder="Password 6+">
+<button onclick="G()">
+Continue with Google
+</button>
+<button onclick="A()">
+Create FREE Account
+</button>
+<button onclick="LG()"
+style="background:#eee;
+color:#333">
+Log In
+</button>
 </div>
-
-<div class="header">
-  <h1>OMNI</h1>
-  <p>Everything. In One Place. In Liberia. 🇱🇷</p>
 </div>
-
-<div class="profile">
-  <img id="profilePic" src="https://via.placeholder.com/100?text=OMNI">
-  <div style="flex:1">
-    <b id="profileName">Loading...</b>
-    <div class="bio" id="profileBio">Products Available</div>
-    <div class="email" id="profileEmail">📧 </div>
-    <div style="font-size:12px;color:#888;margin-top:3px" id="profileLocation">Monrovia, Liberia</div>
-    <button onclick="document.getElementById('picInput').click()">+ Change Pic</button>
-    <button class="edit" onclick="openModal('editProfileModal')">✏️ Edit Bio & Email</button>
-    <button class="logout" onclick="logoutUser()">🚪 Log Out</button>
-    <input type="file" id="picInput" accept="image/*" style="display:none">
-  </div>
+<div class="h">
+<h1>OMNI</h1>
+<p>Everything. In One Place.</p>
 </div>
-
-<div class="status" id="syncStatus">✅ Showing saved products - Like Facebook on weak internet</div>
-
-<div class="search"><input id="searchInput" placeholder="🔍 Search Power Bank, iPhone, Shoes..." oninput="renderProducts()"></div>
-
-<div class="cats">
-  <button class="active" onclick="setCat('All',this)">All</button>
-  <button onclick="setCat('Phones',this)">📱 Phones</button>
-  <button onclick="setCat('Electronics',this)">🔌 Electronics</button>
-  <button onclick="setCat('Fashion',this)">👟 Fashion</button>
-  <button onclick="setCat('Home',this)">🏠 Home</button>
-  <button onclick="setCat('Cars',this)">🚗 Cars</button>
-  <button onclick="setCat('Beauty',this)">💄 Beauty</button>
-  <button onclick="setCat('Other',this)">📦 Other</button>
+<div class="p">
+<img src="https://via.placeholder.com/100?text=OMNI">
+<div>
+<b id="pn">Loading...</b>
+<div id="pe"
+style="font-size:13px;
+color:#00A651">
 </div>
-
-<div class="today"><b>Today's picks</b><span>📍 Monrovia • Near you</span></div>
-
-<div class="grid" id="productGrid"></div>
-
-<button class="addBtn" onclick="openModal('addModal')">+</button>
-
-<div class="modal" id="editProfileModal">
-  <div class="modal-box">
-    <h2>✏️ Edit Profile</h2>
-    <input id="editName" placeholder="Your Shop Name">
-    <textarea id="editBio" rows="3" placeholder="Your Bio"></textarea>
-    <input id="editEmail" placeholder="Your Email">
-    <button onclick="saveProfile()">✅ Save Profile</button>
-    <button class="closeBtn" onclick="closeModal('editProfileModal')">Close</button>
-  </div>
+<button onclick="L()">
+Log Out
+</button>
 </div>
-
-<div class="modal" id="addModal">
-  <div class="modal-box">
-    <h2>➕ Sell Something</h2>
-    <input id="pName" placeholder="Product Name">
-    <input id="pPrice" type="number" placeholder="Price in $">
-    <select id="pCat"><option>Phones</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Cars</option><option>Beauty</option><option>Other</option></select>
-    <input id="pSeller" placeholder="Your Name / Shop Name">
-    <input id="pPhone" placeholder="WhatsApp Number - 0770XXXXXX">
-    <button onclick="document.getElementById('pImage').click()" style="background:#FF6B00">📸 Add Product Picture</button>
-    <input type="file" id="pImage" accept="image/*" style="display:none">
-    <img id="pPreview" class="preview">
-    <button onclick="addProduct()">✅ Post Product - FREE</button>
-    <button class="closeBtn" onclick="closeModal('addModal')">Close</button>
-  </div>
 </div>
-
+<div class="s">
+<input id="q"
+placeholder="Search..."
+oninput="S()">
+</div>
+<div class="g" id="gr">
+</div>
+<button onclick="AP()"
+style="position:fixed;
+bottom:18px;right:18px;
+width:58px;height:58px;
+border-radius:50%;
+background:#00A651;
+color:#fff;font-size:32px;
+border:0">+</button>
 <script>
-const MY_URL = "PUT_YOUR_URL_HERE";
-const MY_KEY = "PUT_YOUR_KEY_HERE";
-
-// AUTH - SIMPLE: Name + Email + Password OR Google
-// Works even WITHOUT Supabase (saves locally) - When Supabase is added, it uses real Google + Email auth
-
-let isLoginMode = false;
-let currentUser = JSON.parse(localStorage.getItem('omni_user') || 'null');
-let supabaseClient = null;
-let useSupabase = false;
-
-function toggleAuth(){
-  isLoginMode = !isLoginMode;
-  if(isLoginMode){
-    document.getElementById('authTitle').innerText = "👋 Welcome Back!";
-    document.getElementById('authSub').innerText = "Log in to OMNI";
-    document.getElementById('authBtn').innerText = "✅ Log In";
-    document.getElementById('switchLink').innerText = "No account? Create Account →";
-    document.getElementById('nameField').style.display = 'none';
-  } else {
-    document.getElementById('authTitle').innerText = "👋 Create Account";
-    document.getElementById('authSub').innerText = "Join OMNI for free - Buy & sell in Liberia";
-    document.getElementById('authBtn').innerText = "✅ Create My FREE Account";
-    document.getElementById('switchLink').innerText = "Already have account? Log In →";
-    document.getElementById('nameField').style.display = 'block';
-  }
+let U=JSON.parse(
+localStorage.getItem('u')
+||'null');
+function G(){
+let n=prompt('Google Name:');
+if(!n)return;
+let e=prompt('Gmail:');
+if(!e)return;
+U={n:n,e:e};
+localStorage.setItem('u',
+JSON.stringify(U));
+D();
+alert('Welcome '+n);
 }
-
-async function doAuth(){
-  let name = document.getElementById('suName').value.trim();
-  let email = document.getElementById('suEmail').value.trim().toLowerCase();
-  let pass = document.getElementById('suPassword').value;
-  let phone = document.getElementById('suPhone').value.trim();
-
-  if(!email || !pass){ alert('Please enter Email and Password'); return; }
-  if(pass.length < 6){ alert('Password must be 6+ characters'); return; }
-  if(!isLoginMode && !name){ alert('Please enter your Full Name'); return; }
-
-  // If Supabase is ready, use REAL auth (Google + Email work across devices)
-  if(useSupabase && supabaseClient){
-    try{
-      let res;
-      if(isLoginMode){
-        res = await supabaseClient.auth.signInWithPassword({email:email, password:pass});
-      } else {
-        res = await supabaseClient.auth.signUp({email:email, password:pass, options:{data:{full_name:name, phone:phone}}});
-      }
-      if(res.error){ alert(res.error.message); return; }
-      if(res.data.user){
-        let userName = name || res.data.user.user_metadata?.full_name || email.split('@')[0];
-        currentUser = {name:userName, email:email, phone:phone || res.data.user.user_metadata?.phone || "", bio:"Products Available", location:"Monrovia", pic:"", uid:res.data.user.id};
-        localStorage.setItem('omni_user', JSON.stringify(currentUser));
-        finishLogin();
-        alert('✅ Welcome ' + userName + '! Your account is created!');
-        return;
-      }
-    }catch(e){ alert('Auth error, trying offline mode...'); }
-  }
-
-  // OFFLINE / NO SUPABASE MODE - Save locally, works on weak internet
-  let allUsers = JSON.parse(localStorage.getItem('omni_all_users') || '[]');
-  if(isLoginMode){
-    let found = allUsers.find(function(u){ return u.email===email && u.pass===pass; });
-    if(!found){ alert('Wrong email or password. Try Create Account first.'); return; }
-    currentUser = {name:found.name, email:found.email, phone:found.phone, bio:found.bio||"Products Available", location:"Monrovia", pic:found.pic||""};
-    localStorage.setItem('omni_user', JSON.stringify(currentUser));
-    finishLogin();
-    alert('✅ Welcome back ' + found.name + '!');
-  } else {
-    if(allUsers.some(function(u){ return u.email===email; })){ alert('This email already has an account. Tap Log In.'); toggleAuth(); return; }
-    let newUser = {name:name, email:email, pass:pass, phone:phone, bio:"Products Available", pic:""};
-    allUsers.push(newUser);
-    localStorage.setItem('omni_all_users', JSON.stringify(allUsers));
-    currentUser = {name:name, email:email, phone:phone, bio:"Products Available", location:"Monrovia", pic:""};
-    localStorage.setItem('omni_user', JSON.stringify(currentUser));
-    finishLogin();
-    alert('✅ Welcome to OMNI, ' + name + '! Your account is created!');
-  }
+function A(){
+let n=
+document.getElementById('n').value;
+let e=
+document.getElementById('e').value;
+let p=
+document.getElementById('pw').value;
+if(!n||!e||p.length<6)
+return alert('Enter Name, Email, Password 6+');
+let X=JSON.parse(
+localStorage.getItem('all')
+||'[]');
+X.push({n:n,e:e,p:p});
+localStorage.setItem('all',
+JSON.stringify(X));
+U={n:n,e:e};
+localStorage.setItem('u',
+JSON.stringify(U));
+D();
+alert('Welcome '+n);
 }
-
-async function signInWithGoogle(){
-  // If Supabase is ready, use REAL Google
-  if(useSupabase && supabaseClient){
-    await supabaseClient.auth.signInWithOAuth({provider:'google', options:{redirectTo: window.location.href}});
-    return;
-  }
-  // If no Supabase yet, tell user how to enable Google
-  alert('To enable REAL Google Sign-In:\n\n1. Go to Supabase Dashboard → Authentication → Providers → Enable Google\n2. Paste your Supabase URL + Key at top of code\n3. Then Google button will work for everyone.\n\nFor now, use Email + Password - it works on weak internet!');
+function LG(){
+let e=prompt('Email:');
+let p=prompt('Password:');
+let X=JSON.parse(
+localStorage.getItem('all')
+||'[]');
+let f=X.find(u=>
+u.e==e&&u.p==p);
+if(!f)
+return alert('Wrong email/password');
+U={n:f.n,e:f.e};
+localStorage.setItem('u',
+JSON.stringify(U));
+D();
+alert('Welcome back '+f.n);
 }
-
-function finishLogin(){
-  document.getElementById('signupScreen').classList.add('hidden');
-  loadUserProfile();
-  if(currentUser){
-    document.getElementById('pSeller').value = currentUser.name;
-    document.getElementById('pPhone').value = currentUser.phone || "";
-  }
+function D(){
+document.getElementById('au')
+.classList.add('hi');
+document.getElementById('pn')
+.innerText=U.n;
+document.getElementById('pe')
+.innerText=U.e;
 }
-
-function checkSignup(){
-  if(!currentUser){
-    document.getElementById('signupScreen').classList.remove('hidden');
-  } else {
-    document.getElementById('signupScreen').classList.add('hidden');
-    loadUserProfile();
-  }
+function L(){
+localStorage.removeItem('u');
+location.reload();
 }
-function loadUserProfile(){
-  if(!currentUser) return;
-  document.getElementById('profileName').innerText = currentUser.name;
-  document.getElementById('profileBio').innerText = currentUser.bio || "Products Available";
-  document.getElementById('profileEmail').innerText = currentUser.email ? "📧 " + currentUser.email : "📞 " + (currentUser.phone||"");
-  document.getElementById('profileLocation').innerText = (currentUser.location||"Monrovia") + ", Liberia";
-  if(currentUser.pic) document.getElementById('profilePic').src = currentUser.pic;
+if(U)D();
+let P=[
+{n:'Power Bank',pr:20,
+s:'OMNI Shop'},
+{n:'iPhone 12 Pro',pr:350,
+s:'Monrovia Phones'},
+{n:'Nike Air Force 1',pr:45,
+s:'Sneaker Hub'},
+{n:'HP Laptop',pr:450,
+s:'Tech City'}
+];
+function S(){
+let q=
+document.getElementById('q')
+.value.toLowerCase();
+let g=
+document.getElementById('gr');
+g.innerHTML='';
+P.forEach(p=>{
+if(p.n.toLowerCase()
+.includes(q)){
+let d=
+document.createElement('div');
+d.className='card';
+d.innerHTML=
+'<div class="cb"><b>'
++p.n+'</b><div>$'
++p.pr+'</div><div>'
++p.s+'</div><button>Chat</button></div>';
+g.appendChild(d);
+}});
 }
-function logoutUser(){
-  if(confirm('Log out?')){
-    localStorage.removeItem('omni_user');
-    if(supabaseClient) supabaseClient.auth.signOut();
-    location.reload();
-  }
+function AP(){
+let n=prompt('Product Name:');
+if(!n)return;
+let pr=prompt('Price $:');
+P.unshift({n:n,pr:pr,
+s:U?U.n:'My Shop'});
+S();
+alert('Posted!');
 }
-checkSignup();
-
-// PRODUCTS - FACEBOOK WEAK INTERNET LOGIC
-let allProducts = JSON.parse(localStorage.getItem('omni_products') || '[]');
-let pendingQueue = JSON.parse(localStorage.getItem('omni_pending') || '[]');
-if(allProducts.length === 0){
-  allProducts = [
-    {name:"Power Bank 20000mAh Fast Charge", price:20, cat:"Electronics", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=200&q=50"},
-    {name:"iPhone 12 Pro Very Clean", price:350, cat:"Phones", seller:"Monrovia Phones", phone:"0770654321", img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=200&q=50"},
-    {name:"Nike Air Force 1 Size 42", price:45, cat:"Fashion", seller:"Sneaker Hub LR", phone:"0880123456", img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&q=50"},
-    {name:"LED Ring Light Plus Tripod", price:25, cat:"Home", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=200&q=50"},
-    {name:"Samsung Galaxy A54 New", price:280, cat:"Phones", seller:"Monrovia Phones", phone:"0770654321", img:"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=200&q=50"},
-    {name:"HP Laptop 15.6 8GB RAM", price:450, cat:"Electronics", seller:"Tech City LR", phone:"0770111222", img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=200&q=50"},
-    {name:"Toyota Corolla 2015 Clean", price:6500, cat:"Cars", seller:"Auto Mart", phone:"0880555666", img:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=200&q=50"},
-    {name:"Womens Handbag Leather", price:30, cat:"Fashion", seller:"Bella Boutique", phone:"0770333444", img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=200&q=50"},
-    {name:"Hair Dryer Plus Straightener Set", price:35, cat:"Beauty", seller:"Beauty Palace", phone:"0770444555", img:"https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=200&q=50"},
-    {name:"Standing Fan 16 Inch", price:40, cat:"Home", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1565151443833-29bfb2ba3a46?w=200&q=50"},
-    {name:"Football Size 5 Original", price:15, cat:"Other", seller:"Sports Hub", phone:"0770555666", img:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=200&q=50"},
-    {name:"School Backpack Durable", price:18, cat:"Other", seller:"OMNI Shop", phone:"0770123456", img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=200&q=50"}
-  ];
-  localStorage.setItem('omni_products', JSON.stringify(allProducts));
-}
-let currentCat = 'All';
-let tempImg = "";
-renderProducts();
-updateStatus();
-function updateStatus(){
-  if(pendingQueue.length > 0) document.getElementById('syncStatus').innerText = "📴 " + pendingQueue.length + " waiting - Will sync to everyone when internet allows.";
-  else document.getElementById('syncStatus').innerText = "✅ Showing saved products - Like Facebook on weak internet";
-}
-let s = document.createElement('script');
-s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-s.onload = async function(){
-  try{
-    if(MY_URL.startsWith("http")){
-      supabaseClient = supabase.createClient(MY_URL, MY_KEY);
-      useSupabase = true;
-      // Check if Google login just returned
-      let sess = await supabaseClient.auth.getSession();
-      if(sess.data.session && sess.data.session.user){
-        let u = sess.data.session.user;
-        currentUser = {name: u.user_metadata?.full_name || u.email.split('@')[0], email:u.email, phone:u.user_metadata?.phone||"", bio:"Products Available", location:"Monrovia", pic:u.user_metadata?.avatar_url||"", uid:u.id};
-        localStorage.setItem('omni_user', JSON.stringify(currentUser));
-        finishLogin();
-      }
-      syncNow();
-      setInterval(syncNow, 15000);
-    }
-  }catch(e){}
-};
-document.body.appendChild(s);
-async function syncNow(){
-  if(!useSupabase) return;
-  if(pendingQueue.length > 0){
-    let stillPending = [];
-    for(let item of pendingQueue){
-      try{
-        let toSend = {name:item.name, price:item.price, cat:item.cat, seller:item.seller, phone:item.phone, img: item.img && item.img.length > 3000 ? "https://via.placeholder.com/200/00A651/ffffff?text="+encodeURIComponent(item.name) : item.img};
-        let res = await supabaseClient.from('products').insert([toSend]);
-        if(res.error) stillPending.push(item);
-      }catch(e){ stillPending.push(item); }
-    }
-    pendingQueue = stillPending;
-    localStorage.setItem('omni_pending', JSON.stringify(pendingQueue));
-    if(pendingQueue.length===0) document.getElementById('syncStatus').innerText = "🌍 Online - Everyone sees your products!";
-  }
-  try{
-    let res = await supabaseClient.from('products').select('*').order('created_at',{ascending:false}).limit(50);
-    if(!res.error && res.data && res.data.length > 0){
-      let merged = res.data;
-      for(let p of pendingQueue){ if(!merged.some(function(m){ return m.name===p.name && m.price===p.price; })) merged.unshift(p); }
-      allProducts = merged;
-      localStorage.setItem('omni_products', JSON.stringify(allProducts));
-      document.getElementById('syncStatus').innerText = "🌍 Online - Everyone sees " + allProducts.length + " products!";
-      document.getElementById('syncStatus').style.color = "#00A651";
-      renderProducts();
-    }
-  }catch(e){}
-}
-document.getElementById('pi
+S();
+</script>
+</body>
+</html>
