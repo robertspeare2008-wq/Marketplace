@@ -1,443 +1,86 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,
-initial-scale=1">
-<title>OMNI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNDRIVE MARKETPLACE</title>
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial;
-}
-body{
-background:#f2f2f2;
-padding-bottom:90px;
-}
-.h{
-background:#00A651;
-color:#fff;
-padding:15px;
-text-align:center;
-}
-.h h1{
-font-size:28px;
-letter-spacing:3px;
-}
-.h p{
-font-size:12px;
-}
-.p{
-background:#fff;
-margin:12px;
-border-radius:15px;
-padding:15px;
-display:flex;
-gap:12px;
-box-shadow:0 2px 8px
-rgba(0,0,0,.1);
-}
-.p img{
-width:70px;
-height:70px;
-border-radius:50%;
-object-fit:cover;
-border:3px solid #00A651;
-}
-.p button{
-background:#00A651;
-color:#fff;
-border:0;
-padding:7px 12px;
-border-radius:20px;
-margin-top:8px;
-font-weight:bold;
-}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#0f0f0f;color:#fff}
+  .top{background:#000;padding:16px 14px;position:sticky;top:0;z-index:10;border-bottom:2px solid #FFD700}
+  .logo{font-size:26px;font-weight:900;letter-spacing:1px}
+  .logo span{color:#FFD700}
+  .sub{font-size:11px;color:#bbb;margin-top:2px}
+  .search{margin:14px;background:#1e1e1e;border-radius:30px;display:flex;padding:10px 14px;align-items:center;gap:8px}
+  .search input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-size:14px}
+  .cats{display:flex;gap:8px;overflow:auto;padding:0 14px 10px}
+  .cat{white-space:nowrap;padding:8px 14px;border-radius:20px;background:#222;border:1px solid #333;font-size:13px;cursor:pointer}
+  .cat.active{background:#FFD700;color:#000;font-weight:800;border-color:#FFD700}
+  .hero{margin:14px;background:linear-gradient(135deg,#FFD700,#ff8c00);color:#000;border-radius:16px;padding:16px}
+  .hero h2{font-size:20px}
+  .hero p{font-size:12px;margin:6px 0 10px}
+  .hero button{background:#000;color:#FFD700;border:0;padding:10px 16px;border-radius:20px;font-weight:800}
+  .section{padding:6px 14px;display:flex;justify-content:space-between;align-items:center}
+  .section h3{font-size:16px}
+  .section a{color:#FFD700;font-size:12px;text-decoration:none}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px 90px}
+  .card{background:#1a1a1a;border-radius:16px;overflow:hidden;border:1px solid #2a2a2a}
+  .card-img{height:110px;display:flex;align-items:center;justify-content:center;font-size:38px;position:relative}
+  .dot{position:absolute;top:8px;left:8px;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800;color:#000}
+  .yellow{background:#FFD700}.red{background:#FF3B30;color:#fff}.green{background:#2ECC71}.brown{background:#8B4513;color:#fff}.blue{background:#2D9CFF}.white{background:#fff}.grey{background:#888}
+  .card-body{padding:10px}
+  .card-body b{font-size:13px}
+  .card-body p{font-size:11px;color:#aaa;margin:3px 0}
+  .price{color:#FFD700;font-weight:900;font-size:14px}
+  .btn{width:100%;margin-top:8px;padding:8px;border:0;border-radius:20px;font-weight:800;cursor:pointer}
+  .btn-yellow{background:#FFD700}.btn-outline{background:transparent;border:1px solid #FFD700;color:#FFD700}
+  .bottom{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:12px 0 18px;border-top:1px solid #333}
+  .bottom div{text-align:center;font-size:11px;color:#888}
+  .bottom .on{color:#FFD700}
+  .you-badge{background:#2D9CFF;color:#fff;padding:3px 8px;border-radius:20px;font-size:10px}
 </style>
 </head>
 <body>
-<style>
-.s{
-margin:0 12px;
-}
-.s input{
-width:100%;
-padding:12px;
-border-radius:25px;
-border:1px solid #ddd;
-}
-.c{
-display:flex;
-gap:8px;
-overflow-x:auto;
-padding:12px;
-}
-.c button{
-white-space:nowrap;
-padding:8px 16px;
-border-radius:20px;
-border:1px solid #00A651;
-background:#fff;
-color:#00A651;
-font-weight:bold;
-}
-.c button.a{
-background:#00A651;
-color:#fff;
-}
-.g{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-padding:0 12px;
-}
-.card{
-background:#fff;
-border-radius:15px;
-overflow:hidden;
-box-shadow:0 2px 8px
-rgba(0,0,0,.1);
-}
-.card img{
-width:100%;
-height:150px;
-object-fit:cover;
-}
-.cb{
-padding:10px;
-}
-.cb b{
-font-size:14px;
-display:block;
-min-height:36px;
-}
-.pr{
-color:#00A651;
-font-weight:bold;
-font-size:16px;
-margin:5px 0;
-}
-.cb button{
-width:100%;
-padding:10px;
-border:0;
-border-radius:8px;
-background:#25D366;
-color:#fff;
-font-weight:bold;
-margin-top:6px;
-}
-</style>
-<style>
-.au{
-position:fixed;
-inset:0;
-background:#00A651;
-z-index:100;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-padding:15px;
-color:#fff;
-}
-.au.hi{
-display:none;
-}
-.ab{
-background:#fff;
-color:#333;
-width:100%;
-max-width:360px;
-border-radius:20px;
-padding:20px;
-}
-.ab input{
-width:100%;
-padding:12px;
-margin:5px 0;
-border:1px solid #ddd;
-border-radius:10px;
-}
-.ab button{
-width:100%;
-padding:12px;
-background:#00A651;
-color:#fff;
-border:0;
-border-radius:10px;
-margin-top:6px;
-font-weight:bold;
-}
-.gb{
-background:#fff!important;
-color:#333!important;
-border:1px solid #ddd!important;
-}
-.add{
-position:fixed;
-bottom:20px;
-right:20px;
-width:60px;
-height:60px;
-border-radius:50%;
-background:#00A651;
-color:#fff;
-font-size:35px;
-border:0;
-}
-</style>
-<div class="au" id="au">
-<h1 style="font-size:45px">
-OMNI
-</h1>
-<p>Everything In Liberia</p>
-<div class="ab">
-<input id="n"
-placeholder="Full Name">
-<input id="e"
-placeholder="Email">
-<input id="pw"
-type="password"
-placeholder="Password 6+">
-<button class="gb"
-onclick="G()">
-Continue with Google
-</button>
-<button onclick="A()">
-Create FREE Account
-</button>
-<button onclick="LG()"
-style="background:#eee;
-color:#333">
-Log In
-</button>
+
+<div class="top">
+  <div class="logo">ANN<span>DRIVE</span> <span style="font-size:12px;color:#fff;background:#2D9CFF;padding:3px 7px;border-radius:10px">MARKETPLACE</span></div>
+  <div class="sub">SEE WHO IS COMING TOWARDS YOU • Paynesville • <span class="you-badge">● YOU - BLUE</span></div>
 </div>
+
+<div class="search">🔍 <input placeholder="Search shop, keke, taxi, food..."></div>
+
+<div class="cats" id="cats">
+  <div class="cat active" onclick="filterCat(this,'all')">All</div>
+  <div class="cat" onclick="filterCat(this,'keke')">🛺 Keke • Green</div>
+  <div class="cat" onclick="filterCat(this,'taxi')">🚕 Taxi • Yellow</div>
+  <div class="cat" onclick="filterCat(this,'bike')">🏍️ Bike • Red</div>
+  <div class="cat" onclick="filterCat(this,'bus')">🚌 Bus • Brown</div>
+  <div class="cat" onclick="filterCat(this,'business')">🏪 Business</div>
+  <div class="cat" onclick="filterCat(this,'person')">⚪ Person • White</div>
 </div>
-<div class="h">
-<h1>OMNI</h1>
-<p>
-Everything. In One Place.
-In Liberia.
-</p>
+
+<div class="hero">
+  <h2>Sell On Anndrive - $20 / Month</h2>
+  <p>Your shop gets a BLUE PIN on map. Drivers pay $0. They keep 100%.</p>
+  <button onclick="alert('Business Pay $20 - Orange Money')">ENABLE BUSINESS - $20 →</button>
 </div>
-<div class="p">
-<img id="pp"
-src="https://via.placeholder.com/100?text=OMNI">
-<div style="flex:1">
-<b id="pn"
-style="font-size:18px">
-Loading...
-</b>
-<div id="pb"
-style="font-size:13px;
-color:#444">
-Products Available
-</div>
-<div id="pe"
-style="font-size:13px;
-color:#00A651">
-</div>
-<div style="font-size:12px;
-color:#888">
-Monrovia, Liberia
-</div>
-<button onclick="PIC()">
-+ Change Pic
-</button>
-<button onclick="EP()"
-style="background:#111">
-Edit Bio & Email
-</button>
-<button onclick="L()"
-style="background:#FF3B30">
-Log Out
-</button>
-</div>
-</div>
-<div style="margin:12px;
-text-align:center;
-font-size:12px;
-color:#666">
-Showing products instantly
-- No waiting!
-</div>
-<div class="s">
-<input id="q"
-placeholder="Search Power Bank,
-iPhone, Shoes..."
-oninput="S()">
-</div>
-<div class="c">
-<button class="a"
-onclick="CT('All',this)">
-All
-</button>
-<button
-onclick="CT('Phones',this)">
-Phones
-</button>
-<button
-onclick="CT('Electronics',this)">
-Electronics
-</button>
-<button
-onclick="CT('Fashion',this)">
-Fashion
-</button>
-<button
-onclick="CT('Home',this)">
-Home
-</button>
-<button
-onclick="CT('Cars',this)">
-Cars
-</button>
-</div>
-<div class="g" id="gr">
-</div>
-<button class="add"
-onclick="AP()">+</button>
-<script>
-let U=JSON.parse(
-localStorage.getItem('u')
-||'null');
-function G(){
-let n=prompt('Google Name:');
-if(!n)return;
-let e=prompt('Gmail:');
-if(!e)return;
-U={n:n,e:e};
-localStorage.setItem('u',
-JSON.stringify(U));
-D();
-alert('Welcome '+n);
-}
-function A(){
-let n=
-document.getElementById('n').value;
-let e=
-document.getElementById('e').value;
-let p=
-document.getElementById('pw').value;
-if(!n||!e||p.length<6)
-return alert('Enter Name, Email, Password 6+');
-let X=JSON.parse(
-localStorage.getItem('all')
-||'[]');
-X.push({n:n,e:e,p:p});
-localStorage.setItem('all',
-JSON.stringify(X));
-U={n:n,e:e};
-localStorage.setItem('u',
-JSON.stringify(U));
-D();
-alert('Welcome '+n);
-}
-function LG(){
-let e=prompt('Email:');
-let p=prompt('Password:');
-let X=JSON.parse(
-localStorage.getItem('all')
-||'[]');
-let f=X.find(u=>
-u.e==e&&u.p==p);
-if(!f)
-return alert('Wrong email/password');
-U={n:f.n,e:f.e};
-localStorage.setItem('u',
-JSON.stringify(U));
-D();
-alert('Welcome back '+f.n);
-}
-function D(){
-document.getElementById('au')
-.classList.add('hi');
-document.getElementById('pn')
-.innerText=U.n;
-document.getElementById('pe')
-.innerText=U.e;
-}
-function L(){
-localStorage.removeItem('u');
-location.reload();
-}
-function PIC(){
-alert('Change Pic coming in next update - your photo will save soon!');
-}
-function EP(){
-let n=prompt('New Name:',U?U.n:'');
-if(n){U.n=n;
-localStorage.setItem('u',
-JSON.stringify(U));
-D();}
-}
-if(U)D();
-let P=[
-{n:'Power Bank 20000mAh Fast Charge',
-pr:20,c:'Electronics',
-s:'OMNI Shop',
-i:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&q=60'},
-{n:'iPhone 12 Pro Very Clean',
-pr:350,c:'Phones',
-s:'Monrovia Phones',
-i:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=60'},
-{n:'Nike Air Force 1 Size 42',
-pr:45,c:'Fashion',
-s:'Sneaker Hub LR',
-i:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=60'},
-{n:'HP Laptop 15.6 8GB RAM',
-pr:450,c:'Electronics',
-s:'Tech City LR',
-i:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=60'}
-];
-let C2='All';
-function CT(c,b){
-C2=c;
-document.querySelectorAll('.c button')
-.forEach(x=>x.classList.remove('a'));
-b.classList.add('a');
-S();
-}
-function S(){
-let q=
-document.getElementById('q')
-.value.toLowerCase();
-let g=
-document.getElementById('gr');
-g.innerHTML='';
-P.forEach(p=>{
-if((C2=='All'||p.c==C2)
-&&p.n.toLowerCase()
-.includes(q)){
-let d=
-document.createElement('div');
-d.className='card';
-d.innerHTML=
-'<img src="'+p.i+'">'
-+'<div class="cb"><b>'
-+p.n+'</b><div class="pr">$'
-+p.pr+'</div><div style="font-size:12px;color:#666">'
-+p.s+' • '+p.c
-+'</div><button>Chat Seller</button></div>';
-g.appendChild(d);
-}});
-}
-function AP(){
-let n=prompt('Product Name:');
-if(!n)return;
-let pr=prompt('Price $:');
-P.unshift({n:n,pr:pr,
-c:'Other',
-s:U?U.n:'My Shop',
-i:'https://via.placeholder.com/400/00A651/ffffff?text='+n});
-S();
-alert('Posted!');
-}
-S();
-</script>
-</body>
-</html>
+
+<div class="section"><h3>Near You Now</h3><a href="#">See All</a></div>
+
+<div class="grid" id="grid">
+
+  <!-- KEKE GREEN -->
+  <div class="card" data-cat="keke">
+    <div class="card-img" style="background:#1a3a25">🛺<span class="dot green">● KEKE GREEN</span></div>
+    <div class="card-body"><b>Musa - Keke</b><p>Paynesville • 2 mins • Verified ✅</p><div class="price">$2.00 / Ride</div><button class="btn btn-yellow" onclick="wave('Musa','Keke')">👋 WAVE $0.10</button></div>
+  </div>
+
+  <!-- TAXI YELLOW -->
+  <div class="card" data-cat="taxi">
+    <div class="card-img" style="background:#3a3400">🚕<span class="dot yellow">● TAXI YELLOW</span></div>
+    <div class="card-body"><b>James - Taxi</b><p>Paynesville • 4 mins • Verified ✅</p><div class="price">$3.00 / Ride</div><button class="btn btn-yellow" onclick="wave('James','Taxi')">👋 WAVE $0.10</button></div>
+  </div>
+
+  <!-- BIKE RED -->
+  <div class="card" data-cat="bike">
+    <div class="card-img" style="background:#3a0d0d">🏍️<span
